@@ -335,7 +335,7 @@ void clFieldCellAnime::copyState(clFieldCellAnime * src) {
 }
 
 // MATCHED 100%
-void clFieldCellAnime::func_ov003_0206a720(s16 anim, s16 frame) {
+void clFieldCellAnime::func_ov003_0206a720(s32 anim, s32 frame) {
     this->nsObjSys::clCellAnime::setAnim(anim, frame);
 }
 

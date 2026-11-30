@@ -25,11 +25,20 @@ typedef struct {
 typedef struct {
     s16 x;  // +0x0
     s16 y;  // +0x2
-    u8 pad_04[0xc];
+    u8 pad_04[0x2];
+    u16 field06;
     struct {
-        u32 : 1;  // +0x10
+        u16 : 1;  // +0x8
+        u16 field08_1 : 7;
+        u16 field08_8 : 8;
+    };
+    u8 pad_0a[0x6];
+    struct {
+        u32 field10_0 : 1;  // +0x10
         u32 field10_1 : 1;
-        u32 : 30;
+        u32 : 17;
+        u32 field10_19 : 1;
+        u32 : 12;
     };
 } UnkStruct_0206b0f4;
 
@@ -39,13 +48,15 @@ public:
     clFieldChrBase * field08;
     u8 pad_0c[0x4];
     UnkStruct_10 field10;
-    u8 fieldd0;
+    s8 fieldd0;
     u8 pad_d1[0x2];
     union {
         u8 fieldd3;
         struct {
             u8 fieldd3_0 : 1;  // +0xd3
-            u8 : 3;
+            u8 : 1;
+            u8 fieldd3_2 : 1;
+            u8 : 1;
             u8 fieldd3_4 : 1;
             u8 : 3;
         };

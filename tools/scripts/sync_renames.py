@@ -54,6 +54,7 @@ FNPTR_RE = re.compile(
 TRAIL_ANCHOR_RE = re.compile(r"//.*(?<!\+)0x(?P<addr>[0-9a-fA-F]+)")
 OBJ_DATA_SYM_RE = re.compile(r"^\S+\s+(?P<bind>[gl])\s+O\s+(?:\.[id]tcm)?\.(?:data|bss|sbss|rodata)\b.*\s(\S+)$")
 ANCHOR_MOD_RE = re.compile(r"//.*?\b(?P<mod>ov[0-9]{3})\s+(?<!\+)0x(?P<addr>[0-9a-fA-F]+)")
+CODE_MOD_RE = re.compile(r"//\s*(?P<mod>ov[0-9]{3})\s+(?:\w+_)?[CD][012]\s+0x")
 OV_NAME_RE = re.compile(r"^(?:func|data)_ov([0-9]{3})_[0-9a-fA-F]{8}$")
 TARGET_MOD_RE = re.compile(r"_dsd_gap@(?P<mod>.+)_\d+\.o")
 CTOR_CODE_RE = re.compile(r"[CD][0-9]$")
@@ -171,8 +172,8 @@ def load_anchors(verbose):
                 cls = stack[-1][0] if stack else ""
                 for am in ANCHOR_MOD_RE.finditer(line):
                     mod_by_addr[int(am.group("addr"), 16)] = am.group("mod")
-                    if (km := ANCHOR_RE.search(line)) and not km.group("scope") and not stack:
-                        mod_by_addr[("", norm_name(km.group("name")))] = am.group("mod")
+                    if km := ANCHOR_RE.search(line):
+                        mod_by_addr[(km.group("scope") or cls, norm_name(km.group("name")))] = am.group("mod")
                 if sm := STRIPPED_RE.search(line):
                     stripped.add((sm.group("scope") or cls, sm.group("name")))
                 cd = CTORDTOR_DECL_RE.search(line)
@@ -185,9 +186,12 @@ def load_anchors(verbose):
                     elif pending is None and "=" in code and code.count("{") > code.count("}"):
                         pending = (fp.group("name"), loc, depth)
                 elif eff and cd.group("name") == eff:
+                    cmod = CODE_MOD_RE.search(line)
                     for tag, code, addr in CTOR_DTOR_CODE_RE.findall(cd.group("rest")):
                         key = f"{code}/{tag}" if tag else code
                         raw[(eff, key)].append((int(addr, 16), loc))
+                        if cmod:
+                            mod_by_addr[(eff, key)] = mod_by_addr[int(addr, 16)] = cmod.group("mod")
                         # Overloaded ctors share a code: the arity key tells them apart.
                         if not tag and code[0] == "C":
                             ctor_plain.add((eff, key))

@@ -19,11 +19,7 @@ const s16 dir8Vecs[8][2] = {  // 0x0207e518
 
 // --- Function Declarations --- //
 
-fx32 ellipseCircumference(fx32, fx32);  // 0x0206b9bc
-fx32 vecLength2D(fx32, fx32);  // 0x0206ba54
-void dir8ToVec(u32, fx32, fx32 *, fx32 *);  // 0x0206bae4
 void clampVecLength3D(fx32, fx32, fx32, fx32, fx32 *, fx32 *, fx32 *);  // 0x0206bb50
-void clampVecLength2D(fx32, fx32, fx32, fx32 *, fx32 *);  // 0x0206bc98
 
 // --- Function Definitions --- //
 

@@ -93,10 +93,10 @@ def classify(insns):
         for name, rx in C_TELLS.items():
             if rx.match(insn):
                 ctell.append(f"{name} @insn {i}")
-        # mwcc switch tables are `b default` + all-b rows
+        # mwcc switch tables are `b default` + all-b rows; a return-only case is an inline return row
         if re.match(rf"^add({COND})?\s+pc,\s*pc,", insn):
             rows = insns[i + 1 : i + 6]
-            nb = sum(1 for r in rows if r.split()[0] == "b")
+            nb = sum(1 for r in rows if r.split()[0] == "b" or r == "bx\tlr" or re.match(r"^(pop|ldmia\s+sp!,)\s*\{.*pc\}$", r))
             if nb < len(rows) - 1:
                 hard.append(f"H6 pc-dispatch into computation @insn {i}: {insn}")
         if POP_LR.match(insn):

@@ -6,9 +6,12 @@
 #ifdef __cplusplus
 
 #include "ov003/clFieldBase.h"
+#include "ov003/clFieldCellAnime.h"
 
 class clField : public clFieldBase {
 public:
+    u8 pad_d4[0x1368];
+    clFieldCellAnime * field143c[16];
 
     virtual void init(void);  // ov005 0x02112338
     virtual void unk_virtual_01(void);  // 0x02095694
@@ -17,9 +20,9 @@ public:
     virtual void createObjMans(void);  // 0x02087a5c
     virtual void destroyObjMans(void);  // 0x02087adc
     virtual void unk_virtual_03(void);  // 0x0208a744
-    virtual void unk_virtual_05(void);  // 0x0208d3d8
-    virtual void unk_virtual_06(void);  // 0x0208d3e0
-    virtual void unk_virtual_07(void);  // 0x0208d3e8
+    virtual u32 unk_virtual_05(void);  // 0x0208d3d8
+    virtual nsObjSys::clVramManBase * unk_virtual_06(void);  // 0x0208d3e0
+    virtual nsObjSys::clVramManBase * unk_virtual_07(void);  // 0x0208d3e8
     virtual s32 unk_virtual_14(void) = 0;
     virtual void func_ov004_0208b42c(void);  // 0x0208b42c
     virtual void func_ov004_02088e4c(void);  // 0x02088e4c
@@ -47,6 +50,16 @@ public:
     virtual void func_ov004_0208d8b0(void);  // 0x0208d8b0
     virtual void func_ov004_0208f4cc(void);  // 0x0208f4cc
     virtual void func_ov004_02091d10(void);  // 0x02091d10
+
+    clFieldCellAnime * func_0209b5b8_helper(void) {
+        clFieldCellAnime ** r3 = &this->field143c[15];
+        for (s32 r2 = 8; r2 != 0; r2--, r3--) {
+            if ((*r3)->state == 0) {
+                return *r3;
+            }
+        }
+        return NULL;
+    }
 };
 
 #endif

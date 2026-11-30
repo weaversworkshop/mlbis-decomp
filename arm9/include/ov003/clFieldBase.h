@@ -11,6 +11,8 @@
 
 #include "ov003/clFieldMap.h"
 
+class clFieldChrBase;
+
 class clFieldBase {
 public:
     u8 pad_04[0x8];
@@ -19,7 +21,7 @@ public:
     nsObjSys::clObjPltVramMan * objPltVramMan;  // +0x14
     nsObjSys::clOamMan * oamMan;  // +0x18
     void * field1c;
-    void * field20[32];
+    clFieldChrBase * field20[32];
     u32 fielda0;
     u8 pad_a4[0x4];
     u32 fielda8;
@@ -62,9 +64,9 @@ public:
     virtual void drawCellAnimes(void);  // 0x0206ac68
     virtual void flushOam(void);  // 0x0206ad14
     virtual u8 unk_virtual_04() = 0;
-    virtual void unk_virtual_05() = 0;
-    virtual void unk_virtual_06() = 0;
-    virtual void unk_virtual_07() = 0;
+    virtual u32 unk_virtual_05() = 0;
+    virtual nsObjSys::clVramManBase * unk_virtual_06() = 0;
+    virtual nsObjSys::clVramManBase * unk_virtual_07() = 0;
     virtual void unk_virtual_08(s16) = 0;
     virtual void unk_virtual_09() = 0;
     virtual u32 unk_virtual_10() = 0;

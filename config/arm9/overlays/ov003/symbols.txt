@@ -22,7 +22,7 @@ _ZN16clFieldCellAnime9initAllocEmmPN8nsObjSys13clVramManBaseES2_P7YanaResPmS5_Pt
 _ZN16clFieldCellAnime14initAllocFrontEmPN8nsObjSys13clVramManBaseES2_P7YanaResPmS5_Pt kind:function(arm,size=0x40) addr:0x0206a4fc
 _ZN16clFieldCellAnime11initAllocExEmmmPN8nsObjSys13clVramManBaseES2_P7YanaResPmS5_Pt kind:function(arm,size=0x150) addr:0x0206a53c
 _ZN16clFieldCellAnime9copyStateEPS_ kind:function(arm,size=0x94) addr:0x0206a68c
-_ZN16clFieldCellAnime19func_ov003_0206a720Ess kind:function(arm,size=0xc) addr:0x0206a720
+_ZN16clFieldCellAnime19func_ov003_0206a720Ell kind:function(arm,size=0xc) addr:0x0206a720
 _ZN19clFieldSysCellAnimeC1Ev kind:function(arm,size=0x4c) addr:0x0206a72c
 _ZN19clFieldSysCellAnimeD1Ev kind:function(arm,size=0x14) addr:0x0206a778
 _ZN19clFieldSysCellAnimeD0Ev kind:function(arm,size=0x1c) addr:0x0206a78c

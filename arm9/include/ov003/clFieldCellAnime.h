@@ -12,12 +12,28 @@ typedef struct {
     u16 field02;
     u16 field04;
     u16 field06;
-    u16 field08;
+    union {
+        u16 field08;
+        struct {
+            u8 field08_0 : 1;  // +0x8
+            u8 field08_1 : 2;
+            u8 field08_3 : 1;
+            u8 field08_4 : 1;
+            u8 field08_5 : 1;
+            u8 : 2;
+        };
+    };
 } FieldAnimeRes;
 
 class clFieldCellAnime : public nsObjSys::clCellAnimeML3 {
 public:
-    u32 ofsZ;  // +0xb8
+    union {
+        u32 ofsZ;  // +0xb8
+        struct {
+            u32 ofsZ_0 : 6;  // +0xb8
+            u32 : 26;
+        };
+    };
     union {
         u32 basePriorityW;  // +0xbc
         u8 basePriority[4];  // +0xbc
@@ -25,7 +41,8 @@ public:
     union {
         u16 fieldc0;
         struct {
-            u16 : 6;  // +0xc0
+            u16 fieldc0_0 : 4;  // +0xc0
+            u16 fieldc0_4 : 2;
             u16 fieldc0_6 : 2;
             u16 : 8;
         };
@@ -41,11 +58,12 @@ public:
         };
     };
     u16 rot;  // +0xc2
-    u32 scaleX;  // +0xc4
-    u32 scaleY;  // +0xc8
-    u32 ofsX;  // +0xcc
-    u32 ofsY;  // +0xd0
-    u32 fieldd4;
+    fx32 scaleX;  // +0xc4
+    fx32 scaleY;  // +0xc8
+    fx32 ofsX;  // +0xcc
+    fx32 ofsY;  // +0xd0
+    s16 fieldd4;
+    u8 pad_d6[0x2];
 
     clFieldCellAnime();  // C2 0x02069ddc C1 0x02069e38
     virtual ~clFieldCellAnime();  // D1 0x02069e94 D0 0x02069ea8 D2 0x02069ec4
@@ -58,7 +76,7 @@ public:
     virtual u32 getPolygonAttrMisc(void);  // 0x0206a8b0
     virtual void reset(void);  // 0x02069ed8
     virtual void updateXform(void);  // 0x02069f10
-    virtual void func_ov003_0206a720(s16, s16);  // 0x0206a720
+    virtual void func_ov003_0206a720(s32, s32);  // 0x0206a720
     virtual void setBasePriority(u32, u8);  // 0x0206a8f8
     virtual void setBasePriorityWord(u32);  // 0x0206a904
     virtual void setAllBasePriority(u32);  // 0x0206a8cc

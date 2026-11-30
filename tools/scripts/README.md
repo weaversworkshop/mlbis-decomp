@@ -17,6 +17,7 @@ listed where one exists.
 | Per-function matching | `fn_diff`, `grind`, `rank_diff`, `asm_smell`, `../permuter/extract_target_asm` |
 | SDK identification | `sdk_propose`, `sdk_compile_audit` |
 | TU scouting | `tu_cluster` |
+| ROM data | `uncomp` |
 
 ---
 
@@ -327,7 +328,7 @@ Hand-asm vs compiled-C classifier — run before any decomp.
 - Exit 0 C-like / 1 ASM / 2 error; `--sweep` always 0.
 - Hard tells (any ⇒ asm): H1 `lr` popped then `bx lr` (except `push {r0-r3}` + `add sp` before `bx` = C with
   an address-taken reg param); H2 push after the prologue; H3 conditional `ldm`/`stm`; H4 conditional insn
-  before any flag-setter; H5 `swp`/`mrs`/`msr`/`mcr`/`mrc`; H6 `add pc,pc` into non-`b` rows.
+  before any flag-setter; H5 `swp`/`mrs`/`msr`/`mcr`/`mrc`; H6 `add pc,pc` into rows that are neither `b` nor an inline return (`pop {..pc}`/`bx lr`).
 - C tells reported: `pop_pc`, `pad_push` (`push {r3,…}`), `switch_table`.
 - In SDK/vendor regions a hard tell may be vendor-built C with an older frame (FS_OpenFileFast) → SDK pipeline.
 - `--sweep` covers compiled-but-unmatched functions, skips `asm`-defined ones, and warns when `main_7_todo.md` is older than the newest `.o`. Duplicate names: first instance only.
@@ -369,3 +370,13 @@ Candidate TUs for one module by narrowly-shared data (file-local statics). Data 
 `tu_cluster.py [--module main|ovNNN] [--calls] [--min-shared 2] [--max-shared 6] [--max-span 0x4000] [--min-cluster 2] [--only-open] [--report R]`
 - `--report` (default `build/report.json`, usually absent — pass an `obj_match.py --out` file) adds `[x]`/`[~]`.
 - Flags matched members living in separate files.
+
+---
+
+## ROM data
+
+### uncomp.py
+Decodes the game's LZ+RLE stream format (ITCM `uncomp.c`: varint `[totalSize][recordCount-1]`, then records
+with a 2-byte prefix; 2-bit ops end/literal/copy (12-bit distance, len `(b1&0xf)+2`)/fill). Verified exact on
+every `FMapData.dat` map chunk. Importable (`decode(data, offset) -> (bytes, end)`).
+`uncomp.py FILE OFFSET [-o OUT]`
