@@ -87,7 +87,7 @@ void clFieldBase::drawCellAnimes() {
                 anim->updatePaf();
                 anim->draw(this->oamMan);
 
-                if (anim->fieldc0_7) {
+                if (anim->identity) {
                     MTX_Identity44(&anim->mtx);
                 } else {
                     anim->mtx._12 = 0;

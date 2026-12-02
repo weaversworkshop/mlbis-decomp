@@ -28,10 +28,11 @@ typedef struct {
 class clFieldCellAnime : public nsObjSys::clCellAnimeML3 {
 public:
     union {
-        u32 ofsZ;  // +0xb8
+        s32 ofsZ;  // +0xb8
         struct {
             u32 ofsZ_0 : 6;  // +0xb8
-            u32 : 26;
+            u32 ofsZ_6 : 22;
+            u32 ofsZ_28 : 4;
         };
     };
     union {
@@ -48,11 +49,14 @@ public:
         };
         struct {
             struct {
-                u8 : 4;  // +0xc0
+                u8 fieldc0_0b : 1;  // +0xc0
+                u8 fieldc0_1 : 1;
+                u8 fieldc0_2 : 1;
+                u8 fieldc0_3 : 1;
                 u8 flipX : 1;
                 u8 flipY : 1;
                 u8 mtxDirty : 1;
-                u8 fieldc0_7 : 1;
+                u8 identity : 1;
             };
             u8 usePlttBuf;  // +0xc1
         };
@@ -62,7 +66,7 @@ public:
     fx32 scaleY;  // +0xc8
     fx32 ofsX;  // +0xcc
     fx32 ofsY;  // +0xd0
-    s16 fieldd4;
+    s16 baseSpeed;  // +0xd4
     u8 pad_d6[0x2];
 
     clFieldCellAnime();  // C2 0x02069ddc C1 0x02069e38

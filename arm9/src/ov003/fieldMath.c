@@ -17,10 +17,6 @@ const s16 dir8Vecs[8][2] = {  // 0x0207e518
     { -FX16_CONST(0.75), -FX16_CONST(0.75) },
 };
 
-// --- Function Declarations --- //
-
-void clampVecLength3D(fx32, fx32, fx32, fx32, fx32 *, fx32 *, fx32 *);  // 0x0206bb50
-
 // --- Function Definitions --- //
 
 // MATCHED 100% -- Note: ellipse path seems to be computed wrong. should be (a² + b²)/2, has a² + b²/2

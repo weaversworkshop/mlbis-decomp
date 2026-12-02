@@ -25,20 +25,36 @@ typedef struct {
 typedef struct {
     s16 x;  // +0x0
     s16 y;  // +0x2
-    u8 pad_04[0x2];
+    s16 z;  // +0x4
     u16 field06;
     struct {
         u16 : 1;  // +0x8
         u16 field08_1 : 7;
         u16 field08_8 : 8;
     };
-    u8 pad_0a[0x6];
+    u8 pad_0a[0x2];
+    s16 field0c;
+    u8 pad_0e[0x2];
     struct {
         u32 field10_0 : 1;  // +0x10
         u32 field10_1 : 1;
-        u32 : 17;
+        u32 field10_2 : 3;
+        u32 field10_5 : 1;
+        u32 field10_6 : 1;
+        u32 field10_7 : 1;
+        u32 field10_8 : 1;
+        u32 field10_9 : 1;
+        u32 field10_10 : 1;
+        u32 field10_11 : 1;
+        u32 field10_12 : 1;
+        u32 field10_13 : 1;
+        u32 field10_14 : 1;
+        u32 field10_15 : 1;
+        u32 field10_16 : 3;
         u32 field10_19 : 1;
-        u32 : 12;
+        u32 : 4;
+        u32 field10_24 : 2;
+        u32 : 6;
     };
 } UnkStruct_0206b0f4;
 
@@ -46,31 +62,31 @@ class clFieldChrBase {
 public:
     clFieldBase * field;  // +0x4
     clFieldChrBase * field08;
-    u8 pad_0c[0x4];
+    clFieldChrBase * field0c;
     UnkStruct_10 field10;
-    s8 fieldd0;
+    s8 id;  // +0xd0
     u8 pad_d1[0x2];
     union {
         u8 fieldd3;
         struct {
-            u8 fieldd3_0 : 1;  // +0xd3
+            u8 active : 1;  // +0xd3
             u8 : 1;
             u8 fieldd3_2 : 1;
             u8 : 1;
-            u8 fieldd3_4 : 1;
+            u8 screen : 1;
             u8 : 3;
         };
     };
 
     clFieldChrBase(clFieldBase *, u8, UnkStruct_0206b0f4 *, u32);  // C2 0x0206b0f4 C1 0x0206b1b4
     virtual ~clFieldChrBase();  // D1 0x0206b274 D0 0x0206b278 D2 0x0206b28c
-    virtual void func_ov003_0206b290(void);  // 0x0206b290
-    virtual u32 func_ov003_0206b2d8(void);  // 0x0206b2d8
-    virtual void func_ov003_0206b294(void);  // 0x0206b294
-    virtual void func_ov003_0206b2ac(void);  // 0x0206b2ac
-    virtual void func_ov003_0206b2bc(void);  // 0x0206b2bc
-    virtual void func_ov003_0206b2cc(void);  // 0x0206b2cc
-    virtual void func_ov003_0206b2d4(void);  // 0x0206b2d4
+    virtual void savePrevState(void);  // ov003 0x0206b290
+    virtual u32 getChrType(void);  // ov003 0x0206b2d8
+    virtual void cancelActions(void);  // ov003 0x0206b294
+    virtual void pause(void);  // ov003 0x0206b2ac
+    virtual void resume(void);  // ov003 0x0206b2bc
+    virtual void saveCellAnime(void);  // ov003 0x0206b2cc
+    virtual void restoreCellAnime(void);  // ov003 0x0206b2d4
 };
 
 #endif

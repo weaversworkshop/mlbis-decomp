@@ -30,7 +30,7 @@ clFieldCellAnime::clFieldCellAnime() {
     this->scaleX = this->scaleY = 0x1000;
     this->ofsX = this->ofsY = 0;
 
-    this->fieldc0_7 = 1;
+    this->identity = 1;
     this->usePlttBuf = 0;
 }
 
@@ -45,7 +45,7 @@ void clFieldCellAnime::reset() {
     this->rot = 0;
     this->scaleX = this->scaleY = 0x1000;
 
-    this->fieldc0_7 = 1;
+    this->identity = 1;
     this->usePlttBuf = 0;
 }
 

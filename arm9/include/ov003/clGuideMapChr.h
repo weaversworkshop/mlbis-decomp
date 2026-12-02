@@ -36,16 +36,17 @@ typedef struct {
 } UnkStruct_FD4;
 
 typedef struct {
-    s8 field00;
-    s8 field01;
-    u8 field02;
-    u8 field03;
-    u8 field04;
+    s8 x;  // +0x0
+    s8 y;  // +0x1
+    u8 width;  // +0x2
+    u8 depth;  // +0x3
+    u8 height;  // +0x4
 } UnkStruct_FF8_18;
 
 typedef struct {
-    u8 pad_00[0x2];
-    u8 field02;
+    u8 chrBox;  // +0x0
+    u8 mapBox;  // +0x1
+    u8 bounds;  // +0x2
     u8 pad_03[0x3];
 } UnkStruct_FF8_24;
 
@@ -57,14 +58,14 @@ typedef struct UnkStruct_FF8 {
     };
     u32 * field08;
     u8 * field0c;
-    u8 * field10;
-    u8 * field14;
-    UnkStruct_FF8_18 * field18;
+    UnkStruct_FF8_18 * chrBoxes;  // +0x10
+    UnkStruct_FF8_18 * mapBoxes;  // +0x14
+    UnkStruct_FF8_18 * boundsBoxes;  // +0x18
     u8 * field1c;
     u8 * field20;
-    UnkStruct_FF8_24 * field24;
+    UnkStruct_FF8_24 * animBoxes;  // +0x24
     u32 field28;
-    u8 field2c;
+    u8 animCount;  // +0x2c
     struct {
         u8 field2d_0 : 1;  // +0x2d
         u8 : 2;
@@ -92,23 +93,26 @@ typedef struct UnkStruct_FFC {
 class clGuideMapChr : public clFieldChrBase {
 public:
     union {
-        clFieldCellAnime * fieldd4;
-        UnkStruct_FD4 fieldd4b;
+        clFieldCellAnime * cellAnime;  // +0xd4
+        UnkStruct_FD4 savedAnime;  // +0xd4
     };
     UnkStruct_FF8 * fieldf8;
     UnkStruct_FFC * fieldfc;
     fx32 posX;  // +0x100
-    fx32 field104;
+    fx32 prevX;  // +0x104
     fx32 posY;  // +0x108
-    fx32 field10c;
+    fx32 prevY;  // +0x10c
 
     clGuideMapChr(clFieldBase *, u8, UnkStruct_0206b0f4 *, u32);  // C2 0x0206b838 C1 0x0206b898
     virtual ~clGuideMapChr();  // D1 0x0206b8f8 D0 0x0206b928 D2 0x0206b960
-    virtual void func_ov007_02115bf4();  // ov007 0x02115bf4
-    virtual void releaseCellAnime(void);  // 0x0206b990
-    virtual void func_ov007_02115c74(UnkStruct_FF8 *, UnkStruct_FFC *, u32, s16);  // ov007 0x02115c74
-    virtual void func_ov007_02115d54();  // ov007 0x02115d54
-    virtual void func_ov007_02115d88();  // ov007 0x02115d88
+    virtual void createCellAnime();  // ov007 0x02115bf4
+    virtual void releaseCellAnime(void);  // ov003 0x0206b990
+    virtual void initCellAnime(UnkStruct_FF8 *, UnkStruct_FFC *, u32, s16);  // ov007 0x02115c74
+    virtual void unloadCellAnime();  // ov007 0x02115d54
+    virtual void updateXform();  // ov007 0x02115d88
+
+    fx32 deltaX() const { return this->posX - this->prevX; }
+    fx32 deltaY() const { return this->posY - this->prevY; }
 };
 
 #endif

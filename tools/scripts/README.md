@@ -300,6 +300,16 @@ blocks over all game TUs (2026-11-15). Windows only (drives `mwccarm.exe` under 
   and the deciding level (urgency / release / height / descriptor / pressure cost).
 - `p2sim.py <dump.jsonl> <pass-1 block idx> [vreg=physreg ...]` — replays pass 2 on a pass-1 block's output order with the
   given physical registers: answers "would this block look like the target if pass 2 had rescheduled it?" (palAnimRunOne).
+- `ldmtrace.py <tu> [--src copy] [--func NAME] [--out F] [--near] [--deletes]` — traces the post-colouring ldr/str → ldm/stm
+  merge (`notes/mwcc_scheduler.md` section 13): per visited `ldr`/`str`, the pair found (with the instructions
+  between), the rejecting check (`store between`, `earlier load writes its own base register`, `dst used between`,
+  offsets ...) or `MERGED -> ldmia ...`. Physical registers, post-colouring order. `--near` also prints pairs refused
+  before the move checks (register order, indexed load not first, ...) and visits with no candidate. `--func` = name
+  as mwcc holds it (methods unqualified). Object goes to `build/schedsim/obj/ldmtrace/`. Also reports redundant-load
+  removal (section 13.7: candidate, `-> mov` or deleted, dst-redefined; `--near` adds base/store near-misses).
+  `--deletes` lists every instruction deleted between pass 1 and pass 2, labelled: peephole handler address,
+  colouring-loop coalesce, or assign's same-colour copy (13.8). A copy present in pass 1 and gone in the output shows
+  here.
 - `cc.py` — patched compiler copies (`nosched`, `p1off`, `p2off`), created on demand under `build/schedsim/cc/`.
 - `pcsim.py` — the model (graph build, alias predicate, pick, pressure mode, ARM9 costs). `opinfo.json` = opcode names.
 - `asmcheck.py <tu...> [--vin nosched --vout p1off] [--wslots 16,20]`, `asmsim.py`, `armparse.py` — approximate
@@ -313,6 +323,14 @@ Register colouring (`notes/mwcc_coloring.md`). Exact on 877/877 rounds over all 
 - `coldump.py <tu> <out.jsonl> [--src copy.cpp] [--func NAME] [--obj X.o]` — one line per function × round (0-based):
   graph, variables, merges, pcode + live-outs, costs, pushes (sweep/stall, degree), stall tables, colours. Without
   `--src` copies the TU to `build/schedsim/col/src/` first. `--func` = name as mwcc holds it (methods unqualified, ctors `!!C1`).
+  - `--prera` also writes a `kind: "build"` record (whole-function pcode) at every graph build, including the pre-RA
+    coalescing builds (caller `0x50b8a4`): ISel order with the argument `iCOPY`s before they merge.
+  - `--force vN=rK ...` (needs `--func`) overwrites colours after assign, before the rewrite: the object shows what
+    the peephole/ldm-stm merges and pass 2 make of that colouring (`--obj` to keep it).
+- `colorder.py <dump> --func NAME [--edge A B] [--block ID --order SPEC [--show]]` — `--edge`: which instruction
+  creates the interference (or, if absent, every def/use of both, so you can see which order would create it).
+  `--order` reorders one block (`16:before:15;1:after:4`, or a full index list) and rebuilds liveness, edges and
+  degrees from the pcode, then re-runs simplify + assign: edges gained/lost and webs that change register.
 - `colshow.py <dump> [--func NAME] [--fn N] [--round N]` — no `--func`: list functions. Default: pop order by
   sweep/stall with registers, variables, defining insn, callee-reg acquisitions. Last round unless `--round`.
   - `--stalls` candidate tables (cost = 2R+D−M, current degree, value, pick); `--node vN...`; `--cost vN...` the

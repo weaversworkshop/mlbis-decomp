@@ -5,18 +5,18 @@
 // --- Function Definitions --- //
 
 // MATCHED 100%
-clGuideMapChr::clGuideMapChr(clFieldBase * field, u8 param2, UnkStruct_0206b0f4 * param3, u32 param4) : clFieldChrBase(field, param2, param3, param4) {
-    this->fieldd4 = 0;
+clGuideMapChr::clGuideMapChr(clFieldBase * field, u8 id, UnkStruct_0206b0f4 * spawn, u32 param4) : clFieldChrBase(field, id, spawn, param4) {
+    this->cellAnime = 0;
 
     this->posX = 0;
     this->posY = 0;
 
-    if (param3 == NULL) {
+    if (spawn == NULL) {
         return;
     }
 
-    this->posX = param3->x << FX32_SHIFT;
-    this->posY = param3->y << FX32_SHIFT;
+    this->posX = spawn->x << FX32_SHIFT;
+    this->posY = spawn->y << FX32_SHIFT;
 }
 
 // MATCHED 100%
@@ -26,6 +26,6 @@ clGuideMapChr::~clGuideMapChr() {
 
 // MATCHED 100%
 void clGuideMapChr::releaseCellAnime() {
-    delete this->fieldd4;
-    this->fieldd4 = NULL;
+    delete this->cellAnime;
+    this->cellAnime = NULL;
 }

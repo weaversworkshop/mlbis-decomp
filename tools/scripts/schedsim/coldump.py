@@ -19,7 +19,7 @@ NODES, CLS, FUNC, BLOCKS = 0x63bcb8, 0x6466a9, 0x63a8ac, 0x63a834
 WORK = cc.ROOT / "build/schedsim/col"
 
 
-def run(cmdline, cwd, env, out, want=None):
+def run(cmdline, cwd, env, out, want=None, prera=False, force=None):
     si = P.SI(); si.cb = ctypes.sizeof(P.SI); pi = P.PI()
     envb = "".join("%s=%s\0" % kv for kv in env.items()) + "\0"
     if not k32.CreateProcessW(None, ctypes.create_unicode_buffer(cmdline), None, None, False,
@@ -159,6 +159,9 @@ def run(cmdline, cwd, env, out, want=None):
                     S(0xc4, esp); S(0xb8, addr + 1)
                 elif addr == BP_BUILD:
                     st["builds"].append([hex(u32(esp)), 0])
+                    if prera and active:
+                        out({"kind": "build", "fn": st["fn"], "func": st["name"], "round": st["rnd"], "cls": cls,
+                             "build": len(st["builds"]) - 1, "caller": st["builds"][-1][0], "blocks": blocks(cls, 0)})
                     S(0xa8, cls); S(0xb8, addr + 7)
                 elif addr == BP_MERGE:
                     ebp = G(0xb4)
@@ -197,6 +200,10 @@ def run(cmdline, cwd, env, out, want=None):
                     S(0xb4, u32(edx + 0x32)); S(0xb8, addr + 3)
                 elif addr == BP_X:
                     ok = u32(esp + 4)
+                    if force and active and ok:
+                        base = u32(NODES)
+                        for v, c in force.items():
+                            k32.WriteProcessMemory(hp, base + 0x36 * v + 0x2a, struct.pack("<h", c), 2, None)
                     if cur is not None and "ptrs" in cur:
                         for p in cur.pop("ptrs"):
                             idx, c, f = struct.unpack("<hhH", rd(p + 0x28, 6))
@@ -243,7 +250,7 @@ def scratch(tu):
     return src
 
 
-def dump(tu, outp, src=None, want=None, obj=None):
+def dump(tu, outp, src=None, want=None, obj=None, prera=False, force=None):
     src = src or scratch(tu)
     obj = Path(obj or WORK / "obj" / (Path(src).stem + ".dbg.o"))
     obj.parent.mkdir(parents=True, exist_ok=True)
@@ -253,9 +260,10 @@ def dump(tu, outp, src=None, want=None, obj=None):
     n = {"rounds": 0, "funcs": set()}
     with open(outp, "w") as f:
         def w(r):
-            n["rounds"] += 1; n["funcs"].add(r["fn"])
+            if r.get("kind") == "round":
+                n["rounds"] += 1; n["funcs"].add(r["fn"])
             f.write(json.dumps(r) + "\n")
-        code = run(subprocess.list2cmdline(cc.command(tu, "stock", obj, src)), cc.ROOT, cc.ENV, w, want)
+        code = run(subprocess.list2cmdline(cc.command(tu, "stock", obj, src)), cc.ROOT, cc.ENV, w, want, prera, force)
     return n["rounds"], len(n["funcs"]), obj if obj.exists() and code == 0 else None
 
 
@@ -263,7 +271,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("tu"); ap.add_argument("out")
     ap.add_argument("--src"); ap.add_argument("--func"); ap.add_argument("--obj")
+    ap.add_argument("--prera", action="store_true")
+    ap.add_argument("--force", nargs="+", default=[])
     a = ap.parse_args()
-    nr, nf, obj = dump(a.tu, a.out, a.src, a.func, a.obj)
+    force = {int(k.lstrip("v")): int(v.lstrip("r")) for k, v in (kv.split("=") for kv in a.force)}
+    if force and not a.func:
+        ap.error("--force needs --func")
+    nr, nf, obj = dump(a.tu, a.out, a.src, a.func, a.obj, a.prera, force)
     print("%d functions, %d colouring rounds -> %s%s" % (nf, nr, a.out, "" if obj else "  (COMPILE FAILED)"))
     sys.exit(0 if obj else 1)

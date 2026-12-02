@@ -97,10 +97,10 @@ func_ov007_02115b90 kind:function(arm,size=0x14) addr:0x02115b90
 func_ov007_02115ba4 kind:function(arm,size=0x24) addr:0x02115ba4
 func_ov007_02115bc8 kind:function(arm,size=0x24) addr:0x02115bc8
 func_ov007_02115bec kind:function(arm,size=0x8) addr:0x02115bec
-_ZN13clGuideMapChr19func_ov007_02115bf4Ev kind:function(arm,size=0x80) addr:0x02115bf4
-_ZN13clGuideMapChr19func_ov007_02115c74EP13UnkStruct_FF8P13UnkStruct_FFCms kind:function(arm,size=0xe0) addr:0x02115c74
-_ZN13clGuideMapChr19func_ov007_02115d54Ev kind:function(arm,size=0x34) addr:0x02115d54
-_ZN13clGuideMapChr19func_ov007_02115d88Ev kind:function(arm,size=0x94) addr:0x02115d88
+_ZN13clGuideMapChr15createCellAnimeEv kind:function(arm,size=0x80) addr:0x02115bf4
+_ZN13clGuideMapChr13initCellAnimeEP13UnkStruct_FF8P13UnkStruct_FFCms kind:function(arm,size=0xe0) addr:0x02115c74
+_ZN13clGuideMapChr15unloadCellAnimeEv kind:function(arm,size=0x34) addr:0x02115d54
+_ZN13clGuideMapChr11updateXformEv kind:function(arm,size=0x94) addr:0x02115d88
 data_ov007_02115e1c kind:data(any) addr:0x02115e1c
 data_ov007_02115e30 kind:data(any) addr:0x02115e30
 data_ov007_02115e60 kind:data(any) addr:0x02115e60

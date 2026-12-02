@@ -7,110 +7,135 @@
 
 #include "ov003/clGuideMapChr.h"
 
+enum FieldChrMoveState {
+    MOVE_STATE_IDLE,
+    MOVE_STATE_MOVING,
+    MOVE_STATE_RISING,
+    MOVE_STATE_FALLING
+};
+
+enum FieldChrAnimeMode { ANIME_MODE_0, ANIME_MODE_1, ANIME_MODE_2, ANIME_MODE_3, ANIME_MODE_4, ANIME_MODE_5 };
+
+enum FieldChrAction { ACTION_NONE, ACTION_1, ACTION_2, ACTION_3, ACTION_4, ACTION_5, ACTION_6 };
+
+enum FieldChrFlicker { FLICKER_OFF, FLICKER_1, FLICKER_2, FLICKER_3 };
+
+enum FieldChrOrbitPlane { ORBIT_PLANE_0, ORBIT_PLANE_1, ORBIT_PLANE_2 };
+
 typedef struct {
     union {
         struct {
-            u32 field00_0 : 3;
+            u32 axes : 3;  // +0x0
         };
         struct {
-            u32 field00_0b : 1;
-            u32 field00_1 : 1;
-            u32 : 1;
-            u32 field00_3 : 1;
-            u32 field00_4 : 1;
-            u32 field00_5 : 1;
-            u32 field00_6 : 1;
-            u32 field00_7 : 1;
-            u32 field00_8 : 6;
-            u32 field00_14 : 6;
+            u32 axisX : 1;  // +0x0
+            u32 axisY : 1;
+            u32 axisZ : 1;
+            u32 paused : 1;
+            u32 timed : 1;
+            u32 stopAtTarget : 1;
+            u32 braking : 1;
+            u32 useVelocity : 1;
+            u32 stopOnChrContact : 6;
+            u32 stopOnMapContact : 6;
             u32 : 12;
         };
     };
-    u16 field04;
-    u8 pad_06[0x2];
-    s32 field08;
-    fx32 field0c;
-    fx32 field10;
-    u8 pad_14[0x4];
-    fx32 field18;
-    fx32 field1c;
-    u8 pad_20[0x4];
-    fx32 field24;
-    fx32 field28;
-    u8 pad_2c[0x4];
-    clGuideMapChr * field30;
-    s32 field34;
-    s32 field38;
-    s32 field3c;
-    s32 field40;
-} UnkStruct_F170;
+    u16 angle;  // +0x4
+    u16 pitch;  // +0x6
+    s32 frame;  // +0x8
+    fx32 stepX;  // +0xc
+    fx32 stepY;  // +0x10
+    fx32 stepZ;  // +0x14
+    fx32 startX;  // +0x18
+    fx32 startY;  // +0x1c
+    fx32 startZ;  // +0x20
+    fx32 targetX;  // +0x24
+    fx32 targetY;  // +0x28
+    fx32 targetZ;  // +0x2c
+    clGuideMapChr * targetChr;  // +0x30
+    union {
+        s32 speed;  // +0x34
+        s32 frames;  // +0x34
+    };
+    s32 accel;  // +0x38
+    s32 maxSpeed;  // +0x3c
+    s32 decel;  // +0x40
+} FieldChrMove;
 
 typedef struct {
     struct {
-        u8 field00_0 : 1;
-        u8 field00_1 : 1;
-        u8 field00_2 : 1;
-        u8 field00_3 : 1;
-        u8 field00_4 : 1;
-        u8 field00_5 : 1;
-        u8 : 2;
+        u8 active : 1;  // +0x0
+        u8 paused : 1;
+        u8 timed : 1;
+        u8 stopAtTarget : 1;
+        u8 braking : 1;
+        u8 useVelocity : 1;
+        u8 plane : 2;
     };
-    s8 field01;
-    u8 pad_02[0x2];
-    s32 field04;
-    s32 field08;
-    s32 field0c;
-    s32 field10;
-    s32 field14;
-    fx32 field18;
-    fx32 field1c;
-    fx32 field20;
-    fx32 field24;
-    fx32 field28;
-    fx32 field2c;
-    u8 pad_30[0x4];
-    clGuideMapChr * field34;
-    s32 field38;
-    s32 field3c;
-    s32 field40;
-    s32 field44;
-} UnkStruct_F1B4;
+    s8 dir;  // +0x1
+    struct {
+        u16 stopOnChrContact : 6;  // +0x2
+        u16 stopOnMapContact : 6;
+        u16 : 4;
+    };
+    s32 frame;  // +0x4
+    s32 startAngle;  // +0x8
+    s32 endAngle;  // +0xc
+    s32 angle;  // +0x10
+    s32 remaining;  // +0x14
+    fx32 squash;  // +0x18
+    fx32 radiusX;  // +0x1c
+    fx32 radiusY;  // +0x20
+    fx32 circumference;  // +0x24
+    fx32 centerX;  // +0x28
+    fx32 centerY;  // +0x2c
+    fx32 centerZ;  // +0x30
+    clGuideMapChr * centerChr;  // +0x34
+    s32 speed;  // +0x38
+    union {
+        s32 accel;  // +0x3c
+        s32 frames;  // +0x3c
+    };
+    s32 maxSpeed;  // +0x40
+    s32 decel;  // +0x44
+} FieldChrOrbit;
 
 typedef struct {
     union {
         struct {
-            u16 field00_0 : 3;
+            u16 active : 3;  // +0x0
         };
         struct {
-            u16 field00_0b : 2;
+            u16 scaleAxes : 2;  // +0x0
         };
         struct {
-            u16 field00_0c : 1;
-            u16 field00_1 : 1;
-            u16 field00_2 : 1;
-            u16 field00_3 : 1;
-            u16 field00_4 : 1;
-            u16 field00_5 : 1;
-            u16 field00_6 : 1;
-            u16 field00_7 : 1;
+            u16 scaleX : 1;  // +0x0
+            u16 scaleY : 1;
+            u16 rotate : 1;
+            u16 scalePaused : 1;
+            u16 rotatePaused : 1;
+            u16 scaleTimed : 1;
+            u16 rotateTimed : 1;
+            u16 rotateStopAtTarget : 1;
         };
     };
-    u16 field02;
-    u16 field04;
-    u16 field06;
-    s16 field08;
-    s16 field0a;
-    s32 field0c;
-    s32 field10;
-    s16 field14;
-    s16 field16;
-    s32 field18;
-    s16 field1c;
-    s16 field1e;
-    s32 field20;
-    s32 field24;
-    s32 field28;
-} UnkStruct_F1FC;
+    u16 scaleFramesX;  // +0x2
+    u16 scaleFramesY;  // +0x4
+    u16 rotateFrames;  // +0x6
+    s16 scaleStepX;  // +0x8
+    s16 scaleStepY;  // +0xa
+    s32 rotateStep;  // +0xc
+    s32 rotateRemaining;  // +0x10
+    s16 startScaleX;  // +0x14
+    s16 startScaleY;  // +0x16
+    s32 startRot;  // +0x18
+    s16 targetScaleX;  // +0x1c
+    s16 targetScaleY;  // +0x1e
+    s32 targetRot;  // +0x20
+    s32 scaleFrame;  // +0x24
+    s32 rotateFrame;  // +0x28
+} FieldChrTween;
 
 class clFieldChrPrim : public clGuideMapChr {
 public:
@@ -120,150 +145,157 @@ public:
     s16 field116;
     u16 field118;
     s16 field11a;
-    fx32 field11c;
-    fx32 field120;
-    fx32 field124;
-    fx32 field128;
-    fx32 field12c;
-    fx32 field130;
-    fx32 field134;
-    s16 field138;
-    u16 field13a;
-    s16 field13c;
-    u16 field13e;
-    s16 field140;
-    u16 field142;
-    s16 field144;
-    u16 field146;
+    fx32 velX;  // +0x11c
+    fx32 velY;  // +0x120
+    fx32 boundsLeft;  // +0x124
+    fx32 boundsRight;  // +0x128
+    fx32 boundsTop;  // +0x12c
+    fx32 boundsBottom;  // +0x130
+    fx32 boundsHeight;  // +0x134
+    s16 screenX;  // +0x138
+    u16 prevScreenX;  // +0x13a
+    s16 screenY;  // +0x13c
+    u16 prevScreenY;  // +0x13e
+    s16 drawOfsX;  // +0x140
+    u16 prevDrawOfsX;  // +0x142
+    s16 drawOfsY;  // +0x144
+    u16 prevDrawOfsY;  // +0x146
     u32 field148;
-    u16 field14c;
+    u16 angle;  // +0x14c
     struct {
-        u16 field14e_0 : 3;
-        u16 field14e_3 : 3;
-        u16 field14e_6 : 3;
+        u16 facing : 3;  // +0x14e
+        u16 prevFacing : 3;
+        u16 animeMode : 3;
         u16 : 3;
         u16 field14e_12 : 1;
         u16 : 1;
-        u16 field14e_14 : 1;
-        u16 field14e_15 : 1;
+        u16 visible : 1;
+        u16 skipUpdate : 1;
     };
-    fx32 field150;
-    fx32 field154;
-    fx32 field158;
-    fx32 field15c;
-    fx32 field160;
-    fx32 field164;
-    fx32 field168;
-    fx32 field16c;
-    UnkStruct_F170 field170;
-    UnkStruct_F1B4 field1b4;
-    UnkStruct_F1FC field1fc;
-    u16 field228;
-    u16 field22a;
+    fx32 moveSpeed;  // +0x150
+    fx32 defaultMoveSpeed;  // +0x154
+    fx32 moveAccel;  // +0x158
+    fx32 defaultMoveAccel;  // +0x15c
+    fx32 moveMaxSpeed;  // +0x160
+    fx32 defaultMoveMaxSpeed;  // +0x164
+    fx32 moveDecel;  // +0x168
+    fx32 defaultMoveDecel;  // +0x16c
+    FieldChrMove move;  // +0x170
+    FieldChrOrbit orbit;  // +0x1b4
+    FieldChrTween tween;  // +0x1fc
+    u16 moveState;  // +0x228
+    u16 prevMoveState;  // +0x22a
     u16 field22c;
     u16 field22e;
     union {
-        clFieldCellAnime * field230;
-        void (clFieldChrPrim::*field230b)(void);
+        clFieldCellAnime * windowAnime;  // +0x230
+        void (clFieldChrPrim::*flickerCallbackA)(void);  // +0x230
     };
-    void (clFieldChrPrim::*field238)(void);
-    s8 * field240;
+    void (clFieldChrPrim::*flickerCallbackB)(void);  // +0x238
+    const s8 * flickerCursor;  // +0x240
     union {
         u32 field244;
         struct {
-            s8 field244b;
+            s8 flickerTimer;  // +0x244
             struct {
-                u8 field245_0 : 2;
-                u8 field245_2 : 1;
-                u8 field245_3 : 1;
-                u8 field245_4 : 4;
+                u8 flickerMode : 2;  // +0x245
+                u8 flickerPhase : 1;
+                u8 flickerPaused : 1;
+                u8 : 4;
             };
-            struct {
-                u16 field246_0 : 1;
-                u16 field246_1 : 1;
-                u16 field246_2 : 1;
-                u16 : 2;
-                u16 field246_5 : 1;
-                u16 : 1;
-                u16 field246_7 : 2;
-                u16 : 5;
+            union {
+                struct {
+                    u16 field246_0b : 2;  // +0x246
+                    u16 : 14;
+                };
+                struct {
+                    u16 field246_0 : 1;  // +0x246
+                    u16 offScreen : 1;
+                    u16 prevOffScreen : 1;
+                    u16 : 1;
+                    u16 field246_4 : 1;
+                    u16 hasWindowAnime : 1;
+                    u16 : 1;
+                    u16 field246_7 : 2;
+                    u16 : 5;
+                };
             };
         };
     };
 
     clFieldChrPrim(clFieldBase *, u8, UnkStruct_0206b0f4 *, u32);  // C2 0x020976e0 C1 0x020978d0
     virtual ~clFieldChrPrim();  // D1 0x02097ac0 D0 0x02097ad4 D2 0x02097af0
-    virtual void func_ov003_0206b290(void);  // ov004 0x0209878c
-    virtual u32 func_ov003_0206b2d8(void);  // ov004 0x02087a54
-    virtual void func_ov003_0206b294(void);  // ov004 0x0209b794
-    virtual void func_ov003_0206b2ac(void);  // ov004 0x0209b7dc
-    virtual void func_ov003_0206b2bc(void);  // ov004 0x0209b830
-    virtual void func_ov003_0206b2cc(void);  // ov004 0x0209b1b8
-    virtual void func_ov003_0206b2d4(void);  // ov004 0x0209b2e4
-    virtual void func_ov007_02115bf4(void);  // ov004 0x02097b04
-    virtual void func_ov007_02115c74(UnkStruct_FF8 *, UnkStruct_FFC *, u32, s16);  // ov004 0x02097b98
-    virtual void func_ov007_02115d54(void);  // ov004 0x02097e8c
-    virtual void func_ov007_02115d88(void);  // ov004 0x02098480
-    virtual void func_ov004_02097b8c(void);  // 0x02097b8c
-    virtual void func_ov004_020a97d8(void);
-    virtual void func_ov004_02097e6c(s16);  // 0x02097e6c
-    virtual void func_ov004_0209813c(void);  // 0x0209813c
-    virtual BOOL func_ov004_02098014(void);  // 0x02098014
-    virtual void func_ov004_02097f18(void);  // 0x02097f18
-    virtual BOOL func_ov004_02098098(void);  // 0x02098098
-    virtual void func_ov004_020982c0(u32, BOOL);  // 0x020982c0
-    virtual void func_ov004_0209843c(void);  // 0x0209843c
-    virtual void func_ov004_0209857c(void);  // 0x0209857c
-    virtual void func_ov004_02098654(void);  // 0x02098654
-    virtual void func_ov004_02098668(void);  // 0x02098668
-    virtual void func_ov004_0208fee4(void);
-    virtual void func_ov004_0208feb4(void);
-    virtual void func_ov004_02098728(u8, u8, u8, s8);  // 0x02098728
-    virtual void func_ov004_02098754(void);  // 0x02098754
-    virtual s16 func_ov004_02097b84(void);  // 0x02097b84
-    virtual void func_ov004_02098f6c(clGuideMapChr *, UnkStruct_F170 *);  // 0x02098f6c
-    virtual void func_ov004_02098fd0(UnkStruct_F170 *);  // 0x02098fd0
-    virtual void func_ov004_0209923c(UnkStruct_F170 *);  // 0x0209923c
-    virtual void func_ov004_02099d44(u32, UnkStruct_F1B4 *);  // 0x02099d44
-    virtual void func_ov004_02099d80(UnkStruct_F1B4 *);  // 0x02099d80
-    virtual void func_ov004_02099edc(UnkStruct_F1B4 *);  // 0x02099edc
-    virtual void func_ov004_0209a2f0(u32);  // 0x0209a2f0
-    virtual void func_ov004_0209aed8(u32, s8 *, s32, void (clFieldChrPrim::*)(void), void (clFieldChrPrim::*)(void));  // 0x0209aed8
-    virtual void func_ov004_0209afd4(void);  // 0x0209afd4
-    virtual void func_ov004_0209b188(void);  // 0x0209b188
-    virtual void func_ov004_0209b1a8(void);  // 0x0209b1a8
-    virtual void func_ov004_0209b140(u32);  // 0x0209b140
-    virtual void func_ov004_0209b5b8(void);  // 0x0209b5b8
-    virtual void func_ov004_0209b768(void);  // 0x0209b768
+    virtual void savePrevState(void);  // ov004 0x0209878c
+    virtual u32 getChrType(void);  // ov004 0x02087a54
+    virtual void cancelActions(void);  // ov004 0x0209b794
+    virtual void pause(void);  // ov004 0x0209b7dc
+    virtual void resume(void);  // ov004 0x0209b830
+    virtual void saveCellAnime(void);  // ov004 0x0209b1b8
+    virtual void restoreCellAnime(void);  // ov004 0x0209b2e4
+    virtual void createCellAnime(void);  // ov004 0x02097b04
+    virtual void initCellAnime(UnkStruct_FF8 *, UnkStruct_FFC *, u32, s16);  // ov004 0x02097b98
+    virtual void unloadCellAnime(void);  // ov004 0x02097e8c
+    virtual void updateXform(void);  // ov004 0x02098480
+    virtual void recreateCellAnime(void);  // ov004 0x02097b8c
+    virtual void resetAnimeSpeed(void);  // ov004 0x020a97d8
+    virtual void setAnimeSpeed(s16);  // ov004 0x02097e6c
+    virtual void selectAnime(void);  // ov004 0x0209813c
+    virtual BOOL isOffScreen(void);  // ov004 0x02098014
+    virtual void updateCulling(void);  // ov004 0x02097f18
+    virtual BOOL isTouched(void);  // ov004 0x02098098
+    virtual void playAction(u32, BOOL);  // ov004 0x020982c0
+    virtual void calcScreenPos(void);  // ov004 0x0209843c
+    virtual void update(void);  // ov004 0x0209857c
+    virtual void postUpdate(void);  // ov004 0x02098654
+    virtual void updateBounds(void);  // ov004 0x02098668
+    virtual void setDefaultBounds(void);  // ov004 0x0208fee4
+    virtual void setDefaultBoundsLarge(void);  // ov004 0x0208feb4
+    virtual void setBasePriority(u8, u8, u8, s8);  // ov004 0x02098728
+    virtual void updateMoveState(void);  // ov004 0x02098754
+    virtual s16 getDefaultAnimeSpeed(void);  // ov004 0x02097b84
+    virtual void endMove(BOOL, FieldChrMove *);  // ov004 0x02098f6c
+    virtual void stepMove(FieldChrMove *);  // ov004 0x02098fd0
+    virtual void checkMoveEnd(FieldChrMove *);  // ov004 0x0209923c
+    virtual void endOrbit(BOOL, FieldChrOrbit *);  // ov004 0x02099d44
+    virtual void stepOrbit(FieldChrOrbit *);  // ov004 0x02099d80
+    virtual void checkOrbitEnd(FieldChrOrbit *);  // ov004 0x02099edc
+    virtual void moveByPad(BOOL);  // ov004 0x0209a2f0
+    virtual void startFlicker(u32, s8 *, s32, void (clFieldChrPrim::*)(void), void (clFieldChrPrim::*)(void));  // ov004 0x0209aed8
+    virtual void updateFlicker(void);  // ov004 0x0209afd4
+    virtual void showCellAnime(void);  // ov004 0x0209b188
+    virtual void hideCellAnime(void);  // ov004 0x0209b1a8
+    virtual void setVisible(u32);  // ov004 0x0209b140
+    virtual void createWindowAnime(void);  // ov004 0x0209b5b8
+    virtual void releaseWindowAnime(void);  // ov004 0x0209b768
 
-    void func_ov004_02097ce0(UnkStruct_FF8 *, UnkStruct_FFC *, s32, BOOL, s16);  // 0x02097ce0
-    void func_ov004_02097ec0(s32, s32, u32, BOOL);  // 0x02097ec0
-    BOOL func_ov004_02098524(void);  // 0x02098524
-    void func_ov004_02098804(u32, BOOL);  // 0x02098804
-    clFieldChrPrim * func_ov004_02098864(void);  // 0x02098864
-    void func_ov004_02098994(u32);  // 0x02098994
-    void func_ov004_02098a34(fx32, fx32);  // 0x02098a34
-    void func_ov004_02098a48(void);  // 0x02098a48
-    void func_ov004_02098a74(fx32, fx32, fx32, fx32);  // 0x02098a74
-    void func_ov004_02098ab4(fx32, fx32);  // 0x02098ab4
-    BOOL func_ov004_02098b58(u32, fx32, fx32, fx32, fx32, fx32, fx32, u32, u32, UnkStruct_F170 *);  // 0x02098b58
-    BOOL func_ov004_02098ce8(clGuideMapChr *, fx32, fx32, fx32, u32, u32, UnkStruct_F170 *);  // 0x02098ce8
-    BOOL func_ov004_02098e0c(u32, s32, s32, s32, u32, u32, UnkStruct_F170 *);  // 0x02098e0c
-    BOOL func_ov004_02098eec(clGuideMapChr *, fx32, fx32, s32, u32, u32, UnkStruct_F170 *);  // 0x02098eec
-    BOOL func_ov004_020994ec(u32, fx32, fx32, u32, s32, fx32, fx32, fx32, fx32, s32, fx32, u32, u32, UnkStruct_F1B4 *);  // 0x020994ec
-    BOOL func_ov004_0209973c(clGuideMapChr *, fx32, fx32, u32, s32, s32, s32, fx32, u32, u32, UnkStruct_F1B4 *);  // 0x0209973c
-    BOOL func_ov004_02099930(u32, fx32, fx32, u32, s32, s32, s32, fx32, u32, u32, UnkStruct_F1B4 *);  // 0x02099930
-    BOOL func_ov004_02099b3c(clGuideMapChr *, fx32, fx32, u32, s32, s32, s32, fx32, u32, u32, UnkStruct_F1B4 *);  // 0x02099b3c
-    BOOL func_ov004_0209a0e0(u32, fx32 *, fx32 *);  // 0x0209a0e0
-    void func_ov004_02099ff0(fx32 *, fx32 *, UnkStruct_F1B4 *);  // 0x02099ff0
-    BOOL func_ov004_0209a344(u32, s16, s16, s32, s32, UnkStruct_F1FC *);  // 0x0209a344
-    BOOL func_ov004_0209a4f4(u32, s16, s16, s32, s32, UnkStruct_F1FC *);  // 0x0209a4f4
-    void func_ov004_0209a600(BOOL, UnkStruct_F1FC *);  // 0x0209a600
-    BOOL func_ov004_0209a6b4(u32, s32, s32, s32, u32, UnkStruct_F1FC *);  // 0x0209a6b4
-    BOOL func_ov004_0209a7c8(u32, s32, s32, s32, u32, UnkStruct_F1FC *);  // 0x0209a7c8
-    void func_ov004_0209a8c0(BOOL, UnkStruct_F1FC *);  // 0x0209a8c0
-    void func_ov004_0209a968(UnkStruct_F1FC *);  // 0x0209a968
-    void func_ov004_0209aa54(UnkStruct_F1FC *);  // 0x0209aa54
+    void changeCellAnime(UnkStruct_FF8 *, UnkStruct_FFC *, s32, BOOL, s16);  // 0x02097ce0
+    void playAnime(s32, s32, u32, BOOL);  // 0x02097ec0
+    BOOL canDraw(void);  // 0x02098524
+    void setFacing(u32, BOOL);  // 0x02098804
+    clFieldChrPrim * findOverlappingChr(void);  // 0x02098864
+    void setAnimeMode(u32);  // 0x02098994
+    void setPos(fx32, fx32);  // 0x02098a34
+    void resetMoveParams(void);  // 0x02098a48
+    void setMoveParams(fx32, fx32, fx32, fx32);  // 0x02098a74
+    void addVelocity(fx32, fx32);  // 0x02098ab4
+    BOOL startMove(u32, fx32, fx32, fx32, fx32, fx32, fx32, u32, u32, FieldChrMove *);  // 0x02098b58
+    BOOL startMoveToChr(clGuideMapChr *, fx32, fx32, fx32, u32, u32, FieldChrMove *);  // 0x02098ce8
+    BOOL startMoveTimed(u32, s32, s32, s32, u32, u32, FieldChrMove *);  // 0x02098e0c
+    BOOL startMoveToChrTimed(clGuideMapChr *, fx32, fx32, s32, u32, u32, FieldChrMove *);  // 0x02098eec
+    BOOL startOrbit(u32, fx32, fx32, u32, s32, fx32, fx32, fx32, fx32, s32, fx32, u32, u32, FieldChrOrbit *);  // 0x020994ec
+    BOOL startOrbitChr(clGuideMapChr *, fx32, fx32, u32, s32, s32, s32, fx32, u32, u32, FieldChrOrbit *);  // 0x0209973c
+    BOOL startOrbitTimed(u32, fx32, fx32, u32, s32, s32, s32, fx32, u32, u32, FieldChrOrbit *);  // 0x02099930
+    BOOL startOrbitChrTimed(clGuideMapChr *, fx32, fx32, u32, s32, s32, s32, fx32, u32, u32, FieldChrOrbit *);  // 0x02099b3c
+    BOOL readPadDir(BOOL, fx32 *, fx32 *);  // 0x0209a0e0
+    void calcOrbitPos(fx32 *, fx32 *, FieldChrOrbit *);  // 0x02099ff0
+    BOOL startScale(u32, s16, s16, s32, s32, FieldChrTween *);  // 0x0209a344
+    BOOL startScaleTimed(u32, s16, s16, s32, s32, FieldChrTween *);  // 0x0209a4f4
+    void endScale(BOOL, FieldChrTween *);  // 0x0209a600
+    BOOL startRotate(u32, s32, s32, s32, u32, FieldChrTween *);  // 0x0209a6b4
+    BOOL startRotateTimed(u32, s32, s32, s32, u32, FieldChrTween *);  // 0x0209a7c8
+    void endRotate(BOOL, FieldChrTween *);  // 0x0209a8c0
+    void stepTween(FieldChrTween *);  // 0x0209a968
+    void checkTweenEnd(FieldChrTween *);  // 0x0209aa54
 };
 
 #endif
