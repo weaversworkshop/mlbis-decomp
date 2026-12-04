@@ -21,11 +21,6 @@ extern "C" {
 
 #include "ov003/fieldMath.h"
 
-// --- Extern Data Variables --- //
-
-
-// --- Extern Functions --- //
-
 // --- Variable Definitions --- //
 
 const s16 popupSeDelaysB[3] = { 4, 8, 8 };  // 0x0210c01c
@@ -49,8 +44,6 @@ const s8 data_ov004_0210c08c[70] = {  // 0x0210c08c
     2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
     -1,
 };
-
-// --- Function Declarations --- //
 
 }
 
@@ -543,21 +536,21 @@ clFieldRock::clFieldRock(clFieldBase * field, u8 id, FieldChrSpawn * spawn, u32 
 }
 
 // MATCHED 100%
-clFieldRock::clFieldRock(clFieldBase * field, u8 id, UnkStruct_020aae54 * info) : clFieldChr(field, id, (FieldChrSpawn *)&rockSpawn, 1) {
+clFieldRock::clFieldRock(clFieldBase * field, u8 id, TreasureInfo * info) : clFieldChr(field, id, (FieldChrSpawn *)&rockSpawn, 1) {
     this->prevX = this->posX = info->x << FX32_SHIFT;
     this->prevY = this->posY = info->y << FX32_SHIFT;
     this->prevZ = this->posZ = info->z << FX32_SHIFT;
 
     this->itemPopup.state = 0;
 
-    this->info = (info->field02 != 0 && getRegFlag(info->field04 + 0xe000, NULL, NULL) == 0) ? info : NULL;
+    this->info = (info->itemId != 0 && getRegFlag(info->flagId + 0xe000, NULL, NULL) == 0) ? info : NULL;
 
     this->animeMode = 1;
 
     this->field3cc = 0;
     this->field3ce_3 = 1;
 
-    switch (info->field00_1) {
+    switch (info->kind) {
         case 4: {
             this->func_ov004_020ab4f0(0x44);
             break;
@@ -943,14 +936,14 @@ void clFieldBoard::stopAt(clFieldChr * chr, fx32 x) {
 }
 
 // MATCHED 100%
-BOOL ItemPopup::start(clFieldBase * fieldBase, UnkStruct_020aae54 * info, fx32 x, fx32 y) {
+BOOL ItemPopup::start(clFieldBase * fieldBase, TreasureInfo * info, fx32 x, fx32 y) {
     u16 itemId;
     clField * field = (clField *)fieldBase;
     clFieldSysCellAnime * anime = (clFieldSysCellAnime *)field->getFreeCellAnime();
     this->anime = anime;
     anime->reset();
 
-    UnkStruct_FF8 * iconRes = data_ov004_0210fda8->func_ov004_020cc21c(info->field02);
+    UnkStruct_FF8 * iconRes = data_ov004_0210fda8->func_ov004_020cc21c(info->itemId);
     anime->initAlloc(field->unk_virtual_05(), 1, field->unk_virtual_06(), field->unk_virtual_07(), iconRes->field04Res, iconRes->field08, data_ov004_0210fda8->field1030[1].field04Raw, NULL);
     anime->endMode = 0;
     anime->playCount = 1;
@@ -969,7 +962,7 @@ BOOL ItemPopup::start(clFieldBase * fieldBase, UnkStruct_020aae54 * info, fx32 x
 
     const s32 * seIds;
     const s16 * seDelays;
-    if (info->field00_1 == 0) {
+    if (info->kind == 0) {
         anime->scaleX = 0;
         anime->scaleY = 0;
         this->state = 1;
@@ -987,14 +980,14 @@ BOOL ItemPopup::start(clFieldBase * fieldBase, UnkStruct_020aae54 * info, fx32 x
 
     s32 seIdx;
     s32 addedNum;
-    BOOL added = data_ov004_0210fda8->func_ov004_020cc260(info->field02, info->field00_10, &addedNum, &seIdx);
+    BOOL added = data_ov004_0210fda8->func_ov004_020cc260(info->itemId, info->amountIdx, &addedNum, &seIdx);
     fx32 ofsX = anime->ofsX;
     fx32 ofsY = anime->ofsY;
     sndEmitPlay(seIds[seIdx], ofsX >> FX32_SHIFT, ofsY >> FX32_SHIFT, seDelays[seIdx], 0, 0, field->unk_virtual_04(), 0);
 
     if (addedNum >= 0) {
         if (added) {
-            switch (info->field02) {
+            switch (info->itemId) {
                 case 0x2014:
                 case 0x2015:
                 case 0x2016:
@@ -1005,7 +998,7 @@ BOOL ItemPopup::start(clFieldBase * fieldBase, UnkStruct_020aae54 * info, fx32 x
 
         s32 num = added ? addedNum : 0;
         s32 screenY = anime->ofsY >> FX32_SHIFT;
-        itemId = info->field02;
+        itemId = info->itemId;
         u16 textIdx = *getNameIdPtr(itemId) + (num != 1) + (num == 0);
         field->func_ov004_0208b908(getMessageText((itemId - 0x1000) >> 12, textIdx), num, screenY > 0x80 ? 0x14 : 0x90);
     }
@@ -1014,7 +1007,7 @@ BOOL ItemPopup::start(clFieldBase * fieldBase, UnkStruct_020aae54 * info, fx32 x
         return FALSE;
     }
 
-    putRegFlag(info->field04 + 0xe000, 1, NULL, NULL);
+    putRegFlag(info->flagId + 0xe000, 1, NULL, NULL);
     return TRUE;
 }
 

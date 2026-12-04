@@ -197,6 +197,9 @@ def load_anchors(verbose):
                             ctor_plain.add((eff, key))
                             n = source_arity(cd.group("params"))
                             raw[(eff, f"{code}#{n}")].append((int(addr, 16), loc))
+                elif (not stack and "=" in (head := line.split("//", 1)[0].split("(", 1)[0])
+                      and "operator" not in head and (dm := DATA_ANCHOR_RE.search(line))):
+                    raw[("", dm.group("name"))].append((int(dm.group("addr"), 16), loc))
                 elif m := ANCHOR_RE.search(line):
                     scope = m.group("scope") or cls
                     nm = norm_name(m.group("name"))
