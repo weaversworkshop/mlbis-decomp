@@ -1,43 +1,43 @@
 {
  "measures": {
-  "fuzzy_match_percent": 12.909379682887216,
+  "fuzzy_match_percent": 13.132513183122015,
   "total_code": 3343290,
-  "matched_code": 431598,
-  "matched_code_percent": 12.909379682887216,
+  "matched_code": 439058,
+  "matched_code_percent": 13.132513183122015,
   "total_data": 1803032,
-  "matched_data": 429816,
-  "matched_data_percent": 23.838512017534907,
+  "matched_data": 438016,
+  "matched_data_percent": 24.29330150546413,
   "total_functions": 12117,
-  "matched_functions": 2456,
-  "matched_functions_percent": 20.269043492613683,
-  "complete_code": 420786,
-  "complete_code_percent": 12.585985660831097,
-  "complete_data": 428636,
-  "complete_data_percent": 23.77306670097924,
-  "total_units": 244,
-  "complete_units": 243
+  "matched_functions": 2462,
+  "matched_functions_percent": 20.318560699843196,
+  "complete_code": 428246,
+  "complete_code_percent": 12.809119161065896,
+  "complete_data": 436836,
+  "complete_data_percent": 24.22785618890846,
+  "total_units": 246,
+  "complete_units": 245
  },
  "categories": [
   {
    "id": "game",
    "name": "Game",
    "measures": {
-    "fuzzy_match_percent": 10.084452970306202,
+    "fuzzy_match_percent": 10.314824170571036,
     "total_code": 3238252,
-    "matched_code": 326560,
-    "matched_code_percent": 10.084452970306202,
+    "matched_code": 334020,
+    "matched_code_percent": 10.314824170571036,
     "total_data": 1803032,
-    "matched_data": 429816,
-    "matched_data_percent": 23.838512017534907,
+    "matched_data": 438016,
+    "matched_data_percent": 24.29330150546413,
     "total_functions": 11176,
-    "matched_functions": 1515,
-    "matched_functions_percent": 13.555833929849678,
-    "complete_code": 318056,
-    "complete_code_percent": 9.821842154347468,
-    "complete_data": 365104,
-    "complete_data_percent": 20.24944648791591,
-    "total_units": 83,
-    "complete_units": 82
+    "matched_functions": 1521,
+    "matched_functions_percent": 13.609520400858983,
+    "complete_code": 325516,
+    "complete_code_percent": 10.052213354612304,
+    "complete_data": 365108,
+    "complete_data_percent": 20.249668336446607,
+    "total_units": 84,
+    "complete_units": 83
    }
   },
   {
@@ -56,10 +56,10 @@
     "matched_functions_percent": 100.0,
     "complete_code": 106074,
     "complete_code_percent": 100.98630971648356,
-    "complete_data": 63764,
+    "complete_data": 71960,
     "complete_data_percent": 100.0,
-    "total_units": 164,
-    "complete_units": 164
+    "total_units": 165,
+    "complete_units": 165
    }
   },
   {
@@ -203,39 +203,39 @@
     "matched_code": 39048,
     "matched_code_percent": 100.0,
     "total_data": 81072,
-    "matched_data": 72864,
-    "matched_data_percent": 89.87566607460036,
+    "matched_data": 81060,
+    "matched_data_percent": 99.98519834221433,
     "total_functions": 204,
     "matched_functions": 204,
     "matched_functions_percent": 100.0,
     "complete_code": 39048,
     "complete_code_percent": 100.0,
-    "complete_data": 72864,
-    "complete_data_percent": 89.87566607460036,
-    "total_units": 9,
-    "complete_units": 9
+    "complete_data": 81060,
+    "complete_data_percent": 99.98519834221433,
+    "total_units": 10,
+    "complete_units": 10
    }
   },
   {
    "id": "ov004",
    "name": "ov004",
    "measures": {
-    "fuzzy_match_percent": 29.82878017371651,
+    "fuzzy_match_percent": 32.27947070340731,
     "total_code": 304404,
-    "matched_code": 90800,
-    "matched_code_percent": 29.82878017371651,
+    "matched_code": 98260,
+    "matched_code_percent": 32.27947070340731,
     "total_data": 255460,
-    "matched_data": 233952,
-    "matched_data_percent": 91.58067799264073,
+    "matched_data": 233956,
+    "matched_data_percent": 91.58224379550614,
     "total_functions": 926,
-    "matched_functions": 254,
-    "matched_functions_percent": 27.429805615550755,
-    "complete_code": 79988,
-    "complete_code_percent": 26.276921459639162,
-    "complete_data": 232772,
-    "complete_data_percent": 91.11876614734204,
-    "total_units": 4,
-    "complete_units": 3
+    "matched_functions": 260,
+    "matched_functions_percent": 28.077753779697623,
+    "complete_code": 87448,
+    "complete_code_percent": 28.72761198932997,
+    "complete_data": 232776,
+    "complete_data_percent": 91.12033195020747,
+    "total_units": 5,
+    "complete_units": 4
    }
   },
   {
@@ -11055,6 +11055,29 @@
    }
   },
   {
+   "name": "ov003/fieldRoomInfo",
+   "measures": {
+    "fuzzy_match_percent": 100.0,
+    "total_code": 0,
+    "matched_code": 0,
+    "matched_code_percent": 100.0,
+    "total_data": 8196,
+    "matched_data": 8196,
+    "matched_data_percent": 100.0,
+    "total_functions": 0,
+    "matched_functions": 0,
+    "matched_functions_percent": 100.0
+   },
+   "functions": [],
+   "metadata": {
+    "complete": true,
+    "progress_categories": [
+     "sdk",
+     "ov003"
+    ]
+   }
+  },
+  {
    "name": "ov004/clFieldBlock",
    "measures": {
     "fuzzy_match_percent": 100.0,
@@ -12409,6 +12432,60 @@
     {
      "name": "eventTableLoaded",
      "size": 92,
+     "fuzzy_match_percent": 100.0
+    }
+   ],
+   "metadata": {
+    "complete": true,
+    "progress_categories": [
+     "game",
+     "ov004"
+    ]
+   }
+  },
+  {
+   "name": "ov004/fieldRoom",
+   "measures": {
+    "fuzzy_match_percent": 100.0,
+    "total_code": 7460,
+    "matched_code": 7460,
+    "matched_code_percent": 100.0,
+    "total_data": 4,
+    "matched_data": 4,
+    "matched_data_percent": 100.0,
+    "total_functions": 6,
+    "matched_functions": 6,
+    "matched_functions_percent": 100.0
+   },
+   "functions": [
+    {
+     "name": "_ZN7clField10changeRoomElsssllslllsl",
+     "size": 1568,
+     "fuzzy_match_percent": 100.0
+    },
+    {
+     "name": "_ZN7clField19func_ov004_02095fdcEv",
+     "size": 2468,
+     "fuzzy_match_percent": 100.0
+    },
+    {
+     "name": "_ZN7clField19func_ov004_02096980Ev",
+     "size": 588,
+     "fuzzy_match_percent": 100.0
+    },
+    {
+     "name": "_ZN7clField19func_ov004_02096bccEP9clFieldPC",
+     "size": 112,
+     "fuzzy_match_percent": 100.0
+    },
+    {
+     "name": "_ZN7clField19func_ov004_02096c3cEv",
+     "size": 2624,
+     "fuzzy_match_percent": 100.0
+    },
+    {
+     "name": "_ZN7clField19func_ov004_0209767cEv",
+     "size": 100,
      "fuzzy_match_percent": 100.0
     }
    ],
@@ -21185,13 +21262,13 @@
    "name": "ov004/_undecompiled",
    "measures": {
     "fuzzy_match_percent": 0.0,
-    "total_code": 213604,
+    "total_code": 206144,
     "matched_code": 0,
     "matched_code_percent": 0.0,
     "total_data": 0,
     "matched_data": 0,
     "matched_data_percent": 100.0,
-    "total_functions": 672,
+    "total_functions": 666,
     "matched_functions": 0,
     "matched_functions_percent": 0.0
    },
@@ -21317,7 +21394,7 @@
      "fuzzy_match_percent": 0.0
     },
     {
-     "name": "func_ov004_02089484",
+     "name": "_ZN7clField19func_ov004_02089484EP10clFieldChrll",
      "size": 44,
      "fuzzy_match_percent": 0.0
     },
@@ -21337,7 +21414,7 @@
      "fuzzy_match_percent": 0.0
     },
     {
-     "name": "func_ov004_020899c8",
+     "name": "_ZN7clField19func_ov004_020899c8EP14clFieldChrBaselllmmP14UnkStruct_152c",
      "size": 156,
      "fuzzy_match_percent": 0.0
     },
@@ -22252,36 +22329,6 @@
      "fuzzy_match_percent": 0.0
     },
     {
-     "name": "func_ov004_020959bc",
-     "size": 1568,
-     "fuzzy_match_percent": 0.0
-    },
-    {
-     "name": "func_ov004_02095fdc",
-     "size": 2468,
-     "fuzzy_match_percent": 0.0
-    },
-    {
-     "name": "_ZN7clField19func_ov004_02096980Ev",
-     "size": 588,
-     "fuzzy_match_percent": 0.0
-    },
-    {
-     "name": "func_ov004_02096bcc",
-     "size": 112,
-     "fuzzy_match_percent": 0.0
-    },
-    {
-     "name": "func_ov004_02096c3c",
-     "size": 2624,
-     "fuzzy_match_percent": 0.0
-    },
-    {
-     "name": "func_ov004_0209767c",
-     "size": 100,
-     "fuzzy_match_percent": 0.0
-    },
-    {
      "name": "func_ov004_020ac404",
      "size": 4,
      "fuzzy_match_percent": 0.0
@@ -22747,7 +22794,7 @@
      "fuzzy_match_percent": 0.0
     },
     {
-     "name": "func_ov004_020b1a3c",
+     "name": "_ZN9clFieldPC19func_ov004_020b1a3cEv",
      "size": 336,
      "fuzzy_match_percent": 0.0
     },
@@ -23202,7 +23249,7 @@
      "fuzzy_match_percent": 0.0
     },
     {
-     "name": "func_ov004_020b6a1c",
+     "name": "_ZN14clFieldCtrlChr19func_ov004_020b6a1cEv",
      "size": 40,
      "fuzzy_match_percent": 0.0
     },
@@ -23587,7 +23634,7 @@
      "fuzzy_match_percent": 0.0
     },
     {
-     "name": "func_ov004_020c1df8",
+     "name": "_ZN14clFieldCtrlChr19func_ov004_020c1df8Em",
      "size": 828,
      "fuzzy_match_percent": 0.0
     },

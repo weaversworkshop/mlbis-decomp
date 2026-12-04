@@ -50,7 +50,7 @@ typedef struct {
     PartyStatus party;  // +0x38c
     struct {
         u8 field4cc_0 : 1;  // +0x4cc
-        u8 : 1;
+        u8 field4cc_1 : 1;
         u8 field4cc_2 : 1;
         u8 field4cc_3 : 2; // current save slot (0/1) ?? 
         u8 : 3;

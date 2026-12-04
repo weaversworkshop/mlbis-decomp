@@ -27,11 +27,11 @@ func_ov004_02088ddc kind:function(arm,size=0x8) addr:0x02088ddc
 func_ov004_02088de4 kind:function(arm,size=0x68) addr:0x02088de4
 func_ov004_02088e4c kind:function(arm,size=0x5c0) addr:0x02088e4c
 func_ov004_0208940c kind:function(arm,size=0x78) addr:0x0208940c
-func_ov004_02089484 kind:function(arm,size=0x2c) addr:0x02089484
+_ZN7clField19func_ov004_02089484EP10clFieldChrll kind:function(arm,size=0x2c) addr:0x02089484
 func_ov004_020894b0 kind:function(arm,size=0x22c) addr:0x020894b0
 func_ov004_020896dc kind:function(arm,size=0x118) addr:0x020896dc
 func_ov004_020897f4 kind:function(arm,size=0x1d4) addr:0x020897f4
-func_ov004_020899c8 kind:function(arm,size=0x9c) addr:0x020899c8
+_ZN7clField19func_ov004_020899c8EP14clFieldChrBaselllmmP14UnkStruct_152c kind:function(arm,size=0x9c) addr:0x020899c8
 func_ov004_02089a64 kind:function(arm,size=0x38) addr:0x02089a64
 func_ov004_02089a9c kind:function(arm,size=0x240) addr:0x02089a9c
 func_ov004_02089cdc kind:function(arm,size=0x470) addr:0x02089cdc
@@ -217,12 +217,12 @@ func_ov004_02095958 kind:function(arm,size=0x1c) addr:0x02095958
 func_ov004_02095974 kind:function(arm,size=0x1c) addr:0x02095974
 func_ov004_02095990 kind:function(arm,size=0x28) addr:0x02095990
 func_ov004_020959b8 kind:function(arm,size=0x4) addr:0x020959b8
-func_ov004_020959bc kind:function(arm,size=0x620) addr:0x020959bc
-func_ov004_02095fdc kind:function(arm,size=0x9a4) addr:0x02095fdc
+_ZN7clField10changeRoomElsssllslllsl kind:function(arm,size=0x620) addr:0x020959bc
+_ZN7clField19func_ov004_02095fdcEv kind:function(arm,size=0x9a4) addr:0x02095fdc
 _ZN7clField19func_ov004_02096980Ev kind:function(arm,size=0x24c) addr:0x02096980
-func_ov004_02096bcc kind:function(arm,size=0x70) addr:0x02096bcc
-func_ov004_02096c3c kind:function(arm,size=0xa40) addr:0x02096c3c
-func_ov004_0209767c kind:function(arm,size=0x64) addr:0x0209767c
+_ZN7clField19func_ov004_02096bccEP9clFieldPC kind:function(arm,size=0x70) addr:0x02096bcc
+_ZN7clField19func_ov004_02096c3cEv kind:function(arm,size=0xa40) addr:0x02096c3c
+_ZN7clField19func_ov004_0209767cEv kind:function(arm,size=0x64) addr:0x0209767c
 _ZN14clFieldChrPrimC2EP11clFieldBasehP13FieldChrSpawnm kind:function(arm,size=0x1f0) addr:0x020976e0
 _ZN14clFieldChrPrimC1EP11clFieldBasehP13FieldChrSpawnm kind:function(arm,size=0x1f0) addr:0x020978d0
 _ZN14clFieldChrPrimD1Ev kind:function(arm,size=0x14) addr:0x02097ac0
@@ -542,7 +542,7 @@ func_ov004_020b13ac kind:function(arm,size=0x5ac) addr:0x020b13ac
 func_ov004_020b1958 kind:function(arm,size=0x1c) addr:0x020b1958
 func_ov004_020b1974 kind:function(arm,size=0x64) addr:0x020b1974
 func_ov004_020b19d8 kind:function(arm,size=0x64) addr:0x020b19d8
-func_ov004_020b1a3c kind:function(arm,size=0x150) addr:0x020b1a3c
+_ZN9clFieldPC19func_ov004_020b1a3cEv kind:function(arm,size=0x150) addr:0x020b1a3c
 func_ov004_020b1b8c kind:function(arm,size=0xf0) addr:0x020b1b8c
 func_ov004_020b1c7c kind:function(arm,size=0x3c0) addr:0x020b1c7c
 func_ov004_020b203c kind:function(arm,size=0x32c) addr:0x020b203c
@@ -633,7 +633,7 @@ func_ov004_020b66a0 kind:function(arm,size=0x54) addr:0x020b66a0
 func_ov004_020b66f4 kind:function(arm,size=0x5c) addr:0x020b66f4
 func_ov004_020b6750 kind:function(arm,size=0x244) addr:0x020b6750
 func_ov004_020b6994 kind:function(arm,size=0x88) addr:0x020b6994
-func_ov004_020b6a1c kind:function(arm,size=0x28) addr:0x020b6a1c
+_ZN14clFieldCtrlChr19func_ov004_020b6a1cEv kind:function(arm,size=0x28) addr:0x020b6a1c
 func_ov004_020b6a44 kind:function(arm,size=0x2084) addr:0x020b6a44
 func_ov004_020b8ac8 kind:function(arm,size=0x2d04) addr:0x020b8ac8
 func_ov004_020bb7cc kind:function(arm,size=0x28) addr:0x020bb7cc
@@ -710,7 +710,7 @@ func_ov004_020c1c44 kind:function(arm,size=0x4) addr:0x020c1c44
 func_ov004_020c1c48 kind:function(arm,size=0x4) addr:0x020c1c48
 func_ov004_020c1c4c kind:function(arm,size=0xfc) addr:0x020c1c4c
 func_ov004_020c1d48 kind:function(arm,size=0xb0) addr:0x020c1d48
-func_ov004_020c1df8 kind:function(arm,size=0x33c) addr:0x020c1df8
+_ZN14clFieldCtrlChr19func_ov004_020c1df8Em kind:function(arm,size=0x33c) addr:0x020c1df8
 func_ov004_020c2134 kind:function(arm,size=0x58c) addr:0x020c2134
 func_ov004_020c26c0 kind:function(arm,size=0x1c4) addr:0x020c26c0
 func_ov004_020c2884 kind:function(arm,size=0x2c4) addr:0x020c2884
@@ -1206,7 +1206,7 @@ data_ov004_0210bf20 kind:data(any) addr:0x0210bf20
 data_ov004_0210bf40 kind:data(any) addr:0x0210bf40
 data_ov004_0210bf80 kind:data(any) addr:0x0210bf80
 data_ov004_0210bfa4 kind:data(any) addr:0x0210bfa4
-data_ov004_0210bfb0 kind:data(any) addr:0x0210bfb0
+facingPadKeys kind:data(any) addr:0x0210bfb0
 triVtxEdgeBits kind:data(any) addr:0x0210bfb4
 data_ov004_0210bfb8 kind:data(any) addr:0x0210bfb8
 quadVtxEdgeBits kind:data(any) addr:0x0210bfbc

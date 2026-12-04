@@ -48,7 +48,7 @@ public:
     union {
         u32 fieldd0;
         struct {
-            u8 pad_d0;
+            u8 fieldd0b;
             u8 fieldd1;
         };
     };
@@ -74,7 +74,7 @@ public:
     virtual void unk_virtual_12() = 0;
     virtual u32 unk_virtual_13() = 0;
 
-    void startFade(s16, s16, u16);  // 0x0206ad4c
+    void startFade(s16, s16, u16);  // ov003 0x0206ad4c
     void reverseFade(void);  // 0x0206ade4
     void updateFade(void);  // 0x0206ae54
     u8 * func_ov003_0206aee0(u8 *);  // 0x0206aee0

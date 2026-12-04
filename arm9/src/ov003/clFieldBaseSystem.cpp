@@ -10,8 +10,8 @@
 clFieldBaseSystem::clFieldBaseSystem() : clTask(8, 0, 0) {
     this->field5c = 0;
 
-    this->field34 = 0;
-    this->field38 = 0;
+    this->field34[0] = NULL;
+    this->field34[1] = NULL;
 
     this->field68 = 0;
 

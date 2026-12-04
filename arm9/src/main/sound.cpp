@@ -182,7 +182,6 @@ void sndStop(u32);  // 0x02006624
 void sndStopSlot(u32, u8);  // 0x02006688
 void sndStartFade(u32, s32);  // 0x02006700
 u32 sndGetStatus(void);  // 0x02006810
-u32 sndGetSeqNos(void);  // 0x020068ac
 void sndClearSlot(u32);  // 0x020068c4
 void sndSetTempoRatio(u32, s32);  // 0x02006914
 void sndStopAllVoices(void);  // 0x02006c34

@@ -97,6 +97,7 @@ void sndRestartSlot(u32, BOOL, BOOL);  // 0x02006594
 void sndPauseSlot(BOOL, u32);  // 0x020066e0
 void sndStartFadeSlot(u32, s32, u32);  // 0x0200677c
 u32 sndGetSlotStatus(u32);  // 0x02006864
+u32 sndGetSeqNos(void);  // 0x020068ac
 void sndPlayById(u32, s16, s16, s16, s8, s16);  // 0x02006964
 BOOL sndPlayByIdOwned(SndVoiceList *, u32, s16, s16, s16, s8, s16);  // 0x02006a74
 void sndStopOwned(SndVoiceList *, u32);  // 0x02006bc0

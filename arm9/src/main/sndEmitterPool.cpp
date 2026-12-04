@@ -36,8 +36,6 @@ void sndEmitUseSlot1(void);  // 0x0200aebc
 void sndEmitUseSlot0(void);  // 0x0200aef8
 void sndEmitFadeSlot1(void);  // 0x0200af34
 void sndEmitFadeSlot0(void);  // 0x0200af80
-void sndEmitStopSlot1(void);  // 0x0200afc8
-void sndEmitStopSlot0(void);  // 0x0200afd8
 void sndEmitStop(u32);  // 0x0200b13c
 void sndEmitStopAll(u32);  // 0x0200b2a8
 void sndEmitReset(u32);  // 0x0200b30c
