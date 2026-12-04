@@ -29,7 +29,9 @@ public:
     clVCountTask * field78;
     clVCountTask * field7c;
     u32 field80;
-    u8 pad_84[0x640];
+    u8 pad_84[0xa0];
+    UnkStruct_FF8 field124[6];
+    u8 pad_244[0x480];
     UnkStruct_FF8 field6c4[50];
     u8 pad_1024[0xc];
     UnkStruct_FFC field1030[7];
@@ -42,6 +44,9 @@ public:
     clFieldSystem();  // C1 0x020cad58
     virtual ~clFieldSystem();  // D1 0x020cadc4 D0 0x020cae94
     virtual void func_ov005_02110610(void);  // ov005 0x02110610
+
+    UnkStruct_FF8 * func_ov004_020cc21c(u16);  // 0x020cc21c
+    BOOL func_ov004_020cc260(u16, u8, s32 *, s32 *);  // 0x020cc260
 };
 
 extern clFieldSystem * data_ov004_0210fda8;

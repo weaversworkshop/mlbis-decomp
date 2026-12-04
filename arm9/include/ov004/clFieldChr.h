@@ -5,8 +5,8 @@
 
 #ifdef __cplusplus
 
-#include "ov004/clField.h"
 #include "ov004/clFieldChrPrim.h"
+#include "ov004/fieldMapTypes.h"
 
 enum FieldMapContact {
     MAP_CONTACT_TOP = 0x01,
@@ -81,7 +81,13 @@ public:
             u32 mapPriority2 : 1;
             u32 mapPriority3 : 1;
             u32 field2a8_21 : 1;
-            u32 : 10;
+            u32 : 2;
+            u32 field2a8_24 : 1;
+            u32 field2a8_25 : 1;
+            u32 field2a8_26 : 1;
+            u32 field2a8_27 : 1;
+            u32 field2a8_28 : 1;
+            u32 : 3;
         };
         struct {
             u8 collisionFlags;  // +0x2a8
@@ -172,14 +178,18 @@ public:
             u32 : 10;
             u32 field2f8_13 : 1;
             u32 field2f8_14 : 1;
-            u32 : 17;
+            u32 : 1;
+            u32 field2f8_16 : 1;
+            u32 : 1;
+            u32 field2f8_18 : 1;
+            u32 : 13;
         };
     };
     FieldMapPoly * groundPoly;  // +0x2fc
     FieldMapPoly * prevGroundPoly;  // +0x300
     clFieldCellAnime * shadowAnime;  // +0x304
-    s32 shadowDist;  // +0x308
-    u32 prevShadowDist;  // +0x30c
+    fx32 shadowDist;  // +0x308
+    fx32 prevShadowDist;  // +0x30c
     union {
         struct {
             u32 jumpPaused : 1;  // +0x310
@@ -260,10 +270,10 @@ public:
     clFieldChr * field3b8;
     clFieldChr * field3bc;
 
-    clFieldChr(clFieldBase *, u8, UnkStruct_0206b0f4 *, u32);  // C2 0x0209b884 C1 0x0209bc1c
+    clFieldChr(clFieldBase *, u8, FieldChrSpawn *, u32);  // C2 0x0209b884 C1 0x0209bc1c
     virtual ~clFieldChr();  // D1 0x0209bfb4 D0 0x0209bfc8 D2 0x0209bfe4
     virtual void savePrevState(void);  // ov004 0x020a0bfc
-    virtual u32 getChrType(void);  // ov004 0x0208c52c
+    virtual u32 getChrType(void) { return 3; };  // ov004 0x0208c52c
     virtual void cancelActions(void);  // ov004 0x020a35c4
     virtual void pause(void);  // ov004 0x020a3600
     virtual void resume(void);  // ov004 0x020a3630
@@ -380,7 +390,7 @@ public:
     fx32 deltaZ() const { return this->posZ - this->prevZ; }
 };
 
-extern const s8 defaultFlickerDurations[0x1a];  // ov004 0x0210bfdc
+extern const s8 defaultFlickerDurations[0x1a];
 
 #endif
 

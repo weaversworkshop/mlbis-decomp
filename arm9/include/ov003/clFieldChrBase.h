@@ -15,7 +15,8 @@ typedef struct {
         u32 fieldac_0 : 1;  // +0xac
         u32 fieldac_1 : 1;
         u32 fieldac_2 : 1;
-        u32 : 29;
+        u32 fieldac_3 : 1;
+        u32 : 28;
     };
     u8 pad_b0[0x8];
     u32 fieldb8;
@@ -28,13 +29,13 @@ typedef struct {
     s16 z;  // +0x4
     u16 field06;
     struct {
-        u16 : 1;  // +0x8
+        u16 field08_0 : 1;  // +0x8
         u16 field08_1 : 7;
         u16 field08_8 : 8;
     };
-    u8 pad_0a[0x2];
+    u16 field0a;
     s16 field0c;
-    u8 pad_0e[0x2];
+    u16 field0e;
     struct {
         u32 field10_0 : 1;  // +0x10
         u32 field10_1 : 1;
@@ -52,11 +53,11 @@ typedef struct {
         u32 field10_15 : 1;
         u32 field10_16 : 3;
         u32 field10_19 : 1;
-        u32 : 4;
+        u32 field10_20 : 4;
         u32 field10_24 : 2;
         u32 : 6;
     };
-} UnkStruct_0206b0f4;
+} FieldChrSpawn;
 
 class clFieldChrBase {
 public:
@@ -78,7 +79,9 @@ public:
         };
     };
 
-    clFieldChrBase(clFieldBase *, u8, UnkStruct_0206b0f4 *, u32);  // C2 0x0206b0f4 C1 0x0206b1b4
+    u8 getScreen() const { return this->screen; }
+
+    clFieldChrBase(clFieldBase *, u8, FieldChrSpawn *, u32);  // C2 0x0206b0f4 C1 0x0206b1b4
     virtual ~clFieldChrBase();  // D1 0x0206b274 D0 0x0206b278 D2 0x0206b28c
     virtual void savePrevState(void);  // ov003 0x0206b290
     virtual u32 getChrType(void);  // ov003 0x0206b2d8

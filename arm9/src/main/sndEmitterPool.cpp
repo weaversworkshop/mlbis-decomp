@@ -38,12 +38,9 @@ void sndEmitFadeSlot1(void);  // 0x0200af34
 void sndEmitFadeSlot0(void);  // 0x0200af80
 void sndEmitStopSlot1(void);  // 0x0200afc8
 void sndEmitStopSlot0(void);  // 0x0200afd8
-SndEmitter * sndEmitPlayTracked(s32, s16 *, s16 *, s16, s16, s16, u8, s16);  // 0x0200afe8
-SndEmitter * sndEmitPlay(s32, s16, s16, s16, s16, s16, u8, s16);  // 0x0200b094
 void sndEmitStop(u32);  // 0x0200b13c
 void sndEmitStopAll(u32);  // 0x0200b2a8
 void sndEmitReset(u32);  // 0x0200b30c
-void sndEmitStopId(s32);  // 0x0200b340
 void sndEmitStopFaded(u32, BOOL);  // 0x0200b3e4
 void sndEmitStopSlot(u32);  // 0x0200b4b8
 void sndEmitFlushQueue(u32);  // 0x0200b5a8

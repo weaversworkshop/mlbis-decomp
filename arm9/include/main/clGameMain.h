@@ -90,6 +90,7 @@ extern GameWork gameWork;
 
 u32 getRegFlag(u16, clGlobalEvent *, clLocalEvent *);  // 0x020058bc
 void putRegFlag(u16, s32, clGlobalEvent *, clLocalEvent *);  // 0x02005a78
+u8 * getMessageText(u16, u16);  // 0x02005ca4
 
 } // extern "C"
 #endif

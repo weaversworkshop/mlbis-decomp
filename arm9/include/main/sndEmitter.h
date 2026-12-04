@@ -81,7 +81,10 @@ extern "C" {
 void sndEmitSetCmdTable(void);  // 0x0200a40c
 void sndEmitInit(void);  // 0x0200a600
 void sndEmitUpdate(void);  // 0x0200a61c
+SndEmitter * sndEmitPlayTracked(s32, s16 *, s16 *, s16, s16, s16, u8, s16);  // 0x0200afe8
+SndEmitter * sndEmitPlay(s32, s16, s16, s16, s16, s16, u8, s16);  // 0x0200b094
 void sndEmitClearQueue(void);  // 0x0200b57c
+void sndEmitStopId(s32);  // 0x0200b340
 
 } // extern "C"
 

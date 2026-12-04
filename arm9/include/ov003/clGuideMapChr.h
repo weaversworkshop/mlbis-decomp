@@ -103,7 +103,7 @@ public:
     fx32 posY;  // +0x108
     fx32 prevY;  // +0x10c
 
-    clGuideMapChr(clFieldBase *, u8, UnkStruct_0206b0f4 *, u32);  // C2 0x0206b838 C1 0x0206b898
+    clGuideMapChr(clFieldBase *, u8, FieldChrSpawn *, u32);  // C2 0x0206b838 C1 0x0206b898
     virtual ~clGuideMapChr();  // D1 0x0206b8f8 D0 0x0206b928 D2 0x0206b960
     virtual void createCellAnime();  // ov007 0x02115bf4
     virtual void releaseCellAnime(void);  // ov003 0x0206b990

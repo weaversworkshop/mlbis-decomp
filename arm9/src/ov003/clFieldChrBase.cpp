@@ -13,7 +13,7 @@ extern "C" {
 // --- Function Definitions --- //
 
 // MATCHED 100%
-clFieldChrBase::clFieldChrBase(clFieldBase * field, u8 id, UnkStruct_0206b0f4 * spawn, u32 param4) {
+clFieldChrBase::clFieldChrBase(clFieldBase * field, u8 id, FieldChrSpawn * spawn, u32 param4) {
     cpu_fill32(&this->field10, 0, sizeof(this->field10));
     this->field10.fieldbc = this;
 

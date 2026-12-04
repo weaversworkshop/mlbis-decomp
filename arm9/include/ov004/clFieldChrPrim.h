@@ -201,7 +201,7 @@ public:
                 u8 flickerMode : 2;  // +0x245
                 u8 flickerPhase : 1;
                 u8 flickerPaused : 1;
-                u8 : 4;
+                u8 field245_4 : 4;
             };
             union {
                 struct {
@@ -223,10 +223,10 @@ public:
         };
     };
 
-    clFieldChrPrim(clFieldBase *, u8, UnkStruct_0206b0f4 *, u32);  // C2 0x020976e0 C1 0x020978d0
+    clFieldChrPrim(clFieldBase *, u8, FieldChrSpawn *, u32);  // C2 0x020976e0 C1 0x020978d0
     virtual ~clFieldChrPrim();  // D1 0x02097ac0 D0 0x02097ad4 D2 0x02097af0
     virtual void savePrevState(void);  // ov004 0x0209878c
-    virtual u32 getChrType(void);  // ov004 0x02087a54
+    virtual u32 getChrType(void) { return 9; };  // ov004 0x02087a54
     virtual void cancelActions(void);  // ov004 0x0209b794
     virtual void pause(void);  // ov004 0x0209b7dc
     virtual void resume(void);  // ov004 0x0209b830

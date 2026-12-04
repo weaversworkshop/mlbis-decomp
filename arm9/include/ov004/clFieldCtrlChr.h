@@ -9,6 +9,10 @@
 
 class clFieldCtrlChr {
 public:
+    clFieldChr * field04;
+    u8 pad_08[0x30];
+    clFieldChr * field38;
+
     clFieldCtrlChr();  // ov005 C1 0x021108f0
     virtual ~clFieldCtrlChr();  // D1 0x020b52f4 D0 0x020b5340
     virtual void unk_virtual1(void) = 0;

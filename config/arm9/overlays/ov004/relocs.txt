@@ -1087,7 +1087,7 @@ from:0x020a9780 kind:arm_call to:0x020348fc module:main
 from:0x020a97cc kind:arm_call to:0x020348fc module:main
 from:0x020a9828 kind:arm_call to:0x0209aed8 module:overlay(4)
 from:0x020a99e4 kind:arm_call to:0x0209b884 module:overlay(4)
-from:0x020a9a60 kind:load to:0x0210dfec module:overlay(4)
+from:0x020a9a60 kind:load to:0x0210dfe4 add:0x8 module:overlay(4)
 from:0x020a9a70 kind:arm_call to:0x0209bfe4 module:overlay(4)
 from:0x020a9a84 kind:arm_call to:0x0209bfe4 module:overlay(4)
 from:0x020a9a8c kind:arm_call to:0x0201a168 module:main
@@ -1133,13 +1133,13 @@ from:0x020aa6ec kind:arm_call to:0x020a3ec0 module:overlay(4)
 from:0x020aa7a0 kind:load to:0x02055fe4 add:0xe4 module:main
 from:0x020aadbc kind:arm_call to:0x0209afd4 module:overlay(4)
 from:0x020aae20 kind:arm_call to:0x0209b884 module:overlay(4)
-from:0x020aae50 kind:load to:0x0210debc module:overlay(4)
+from:0x020aae50 kind:load to:0x0210deb4 add:0x8 module:overlay(4)
 from:0x020aae6c kind:arm_call to:0x0209b884 module:overlay(4)
 from:0x020aaed0 kind:arm_call to:0x020058bc module:main
 from:0x020aaf4c kind:arm_call to:0x020ab4f0 module:overlay(4)
 from:0x020aaf5c kind:arm_call to:0x020ab4f0 module:overlay(4)
 from:0x020aafb0 kind:load to:0x0210c040 module:overlay(4)
-from:0x020aafb4 kind:load to:0x0210debc module:overlay(4)
+from:0x020aafb4 kind:load to:0x0210deb4 add:0x8 module:overlay(4)
 from:0x020aafc4 kind:arm_call to:0x0209bfe4 module:overlay(4)
 from:0x020aafd8 kind:arm_call to:0x0209bfe4 module:overlay(4)
 from:0x020aafe0 kind:arm_call to:0x0201a168 module:main
@@ -1154,7 +1154,7 @@ from:0x020ab4a0 kind:arm_call to:0x0209cb44 module:overlay(4)
 from:0x020ab4b4 kind:arm_call to:0x0209b1b8 module:overlay(4)
 from:0x020ab4e8 kind:arm_call to:0x020a2efc module:overlay(4)
 from:0x020ab5cc kind:arm_call to:0x0209b884 module:overlay(4)
-from:0x020ab5ec kind:load to:0x0210e11c module:overlay(4)
+from:0x020ab5ec kind:load to:0x0210e114 add:0x8 module:overlay(4)
 from:0x020ab5f8 kind:arm_call to:0x0209bfe4 module:overlay(4)
 from:0x020ab60c kind:arm_call to:0x0209bfe4 module:overlay(4)
 from:0x020ab614 kind:arm_call to:0x0201a168 module:main

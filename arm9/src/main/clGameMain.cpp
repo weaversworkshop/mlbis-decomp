@@ -121,7 +121,6 @@ GameWork gameWork;  // 0x02055fe4
 // --- Function Declarations --- //
 
 void initGameWork(void);  // 0x020057fc
-u8 * getMessageText(u32, u32);  // 0x02005ca4
 u8 * getItemNameText(s32);  // 0x02005cbc
 
 } // extern "C"
@@ -610,7 +609,7 @@ void putRegFlag(u16 id, s32 value, clGlobalEvent * sys, clLocalEvent * ctx) {
 }
 
 // MATCHED 100%
-u8 * getMessageText(u32 bank, u32 idx) {
+u8 * getMessageText(u16 bank, u16 idx) {
     return (u8*)gameWork.messageBanks[bank] + gameWork.messageBanks[bank][idx];
 }
 

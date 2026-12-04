@@ -8,6 +8,7 @@
 #include "main/heap.h"
 
 #include "ov004/clField.h"
+#include "ov004/clFieldSystem.h"
 
 extern "C" {
 
@@ -19,7 +20,6 @@ extern "C" {
 #include "main/system.h"
 
 #include "ov003/fieldMath.h"
-#include "ov004/clFieldSystem.h"
 
 // --- Extern Data Variables --- //
 
@@ -40,7 +40,7 @@ const u8 data_ov004_0210bfb8[4] = { 0, 0, 1, 1 };  // 0x0210bfb8
 const u8 quadVtxEdgeBits[4] = { 9, 3, 6, 12 };  // 0x0210bfbc
 const u8 shadowAnimBySize[8] = { 0, 0, 3, 6, 7, 8, 9, 0 };  // 0x0210bfc4
 const u8 cornerMaskToBoxEdges[16] = { 0, 3, 6, 7, 12, 15, 14, 15, 9, 11, 15, 15, 13, 15, 15, 15 };  // 0x0210bfcc
-const s8 defaultFlickerDurations[0x1a] = {  // 0x0210bfdc
+const s8 defaultFlickerDurations[0x1a] = {  // ov004 0x0210bfdc
     -1,
     4, 8, 4, 8, 4, 6, 4, 6,
     4, 4, 4, 4, 4, 4, 4, 4,
@@ -71,7 +71,7 @@ fx32 getPolyBottom(FieldMapPoly *);  // 0x020a958c
 // --- Function Definitions --- //
 
 // MATCHED 100%
-clFieldChrPrim::clFieldChrPrim(clFieldBase * field, u8 id, UnkStruct_0206b0f4 * spawn, u32 param4) : clGuideMapChr(field, id, spawn, param4) {
+clFieldChrPrim::clFieldChrPrim(clFieldBase * field, u8 id, FieldChrSpawn * spawn, u32 param4) : clGuideMapChr(field, id, spawn, param4) {
     this->move.axes = 0;
     this->orbit.active = 0;
     this->tween.active = 0;
@@ -2154,7 +2154,7 @@ void clFieldChrPrim::resume() {
 }
 
 // MATCHED 100%
-clFieldChr::clFieldChr(clFieldBase * field, u8 id, UnkStruct_0206b0f4 * spawn, u32 param4) : clFieldChrPrim(field, id, spawn, param4) {
+clFieldChr::clFieldChr(clFieldBase * field, u8 id, FieldChrSpawn * spawn, u32 param4) : clFieldChrPrim(field, id, spawn, param4) {
     cpu_fill32(this->wanderPatterns, 0, sizeof(this->wanderPatterns));
 
     this->chrTypeMask = 0x07ffffff;

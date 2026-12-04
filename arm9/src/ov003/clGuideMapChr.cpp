@@ -5,7 +5,7 @@
 // --- Function Definitions --- //
 
 // MATCHED 100%
-clGuideMapChr::clGuideMapChr(clFieldBase * field, u8 id, UnkStruct_0206b0f4 * spawn, u32 param4) : clFieldChrBase(field, id, spawn, param4) {
+clGuideMapChr::clGuideMapChr(clFieldBase * field, u8 id, FieldChrSpawn * spawn, u32 param4) : clFieldChrBase(field, id, spawn, param4) {
     this->cellAnime = 0;
 
     this->posX = 0;

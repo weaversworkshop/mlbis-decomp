@@ -31,7 +31,6 @@ BadgeComboInfo * getBadgeCombo(u32);  // 0x02018670
 u32 getBadgeComboEffect(u32, u32 *, u32 *);  // 0x02018688
 s16 badgeComboIdx(s32, s32);  // 0x020187dc
 void calcStats(PlayerStatus *, u32, s16, u16);  // 0x020189b4
-BOOL findGearEffect(u8, u8, u8 *, u8 *);  // 0x020190a4
 u16 getEquippedBadge(u8);  // 0x02019154
 BOOL keyItemFlagSet(u32);  // 0x02019178
 s32 keyItemToFlag(u32);  // 0x020191c0

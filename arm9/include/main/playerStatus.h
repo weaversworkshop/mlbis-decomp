@@ -111,6 +111,7 @@ s32 addCoins(s32);  // 0x02018974
 BOOL equipGear(u8, u16, u8);  // 0x02018ec4
 BOOL refreshStats(u8);  // 0x02019028
 void equipBadge(u8, u16);  // 0x02019058
+BOOL findGearEffect(u8, u8, u8 *, u8 *);  // 0x020190a4
 void expInit(ExpCounter *, s32, u32);  // 0x02019360
 s8 expGetRank(ExpCounter *);  // 0x020194c4
 s32 expGetLevel(ExpCounter *);  // 0x02019564
